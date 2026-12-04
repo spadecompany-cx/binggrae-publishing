@@ -1,0 +1,219 @@
+/* =========================================================
+   일반 브랜드(끌레도르) — desktop_03_일반브랜드(1920, Figma 971:9051) / mobile_03_일반브랜드(390, Figma 1682:2)
+   공통 컴포넌트·모션은 css/brand.css(바나나맛우유 퍼블 결과물) 그대로 사용, 끌레도르 차이점만 정의
+   ========================================================= */
+.cpage {
+  --c-brown: #5a3317;          /* 끌레도르 브라운 (Hover CTA · 밴드 타이포) */
+  --c-cta: #73180a;            /* 히어로 CTA */
+  --b-cream-2: #fbf1eb;        /* 스토리 배경 */
+}
+
+/* ---------- 01. Hero (Figma 971:9063 · 560px) ---------- */
+.bh--cledor { height: 560px; }
+.bh--cledor .bh__bg img { min-width: 100%; object-fit: cover; } /* 1920 초과 화면: 좌우 여백 없이 채움 */
+.bh--cledor .bh__bg::after { background: linear-gradient(107.72deg, rgba(255,255,255,.77) 34.8%, rgba(255,255,255,0) 49.6%); }
+.bh__glow { position: absolute; left: calc(50% - 960px - 331px); top: -548px; width: 1680px; height: 1680px; max-width: none; pointer-events: none; }
+.bh--cledor .bh__text { gap: 64px; }
+.bh--cledor .bh__cta { border-color: var(--c-cta); color: var(--c-cta); font-weight: 700; letter-spacing: -0.18px; transition-delay: .8s, .8s, 0s, 0s; }
+@media (hover: hover) { .bh--cledor .bh__cta:hover { background: var(--c-cta); color: #fff; } }
+.bh--cledor .bh__cta:active { background: var(--c-cta); color: #fff; }
+/* 스티커: Figma 971:9103 (회전 -24° 포함 177×143) — Stamp-in은 바나나맛우유와 동일 */
+.bh--cledor .bh__sticker { left: 275.07px; top: 152.85px; width: 177px; height: 143px; }
+.bh--cledor .bh__update { top: 486px; background: rgba(90,51,23,.12); transition-delay: 1s, 1s; }
+
+/* ---------- 02. Tabs (5개 · Figma 237px) ---------- */
+.cpage .btab { width: 237px; }
+
+/* ---------- 03. Line up — 카테고리 그룹 (Figma 972:2) ---------- */
+.clineup .bhead { margin-bottom: 48px; }
+.clineup__total { font-size: 15px; line-height: 1.6; letter-spacing: -0.15px; color: var(--b-sub); }
+.cgroups { display: flex; flex-wrap: wrap; gap: 56px 44px; }
+.cgroup { display: flex; flex-direction: column; gap: 20px; }
+.cgroup__label { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: -0.28px; color: var(--c-ink); }
+.cgroup__label .en-s { color: var(--c-red); }
+.cgroup__cards { display: flex; gap: 16px; list-style: none; }
+.ccard { width: 153px; gap: 12px; }
+.ccard .lcard__img { width: 153px; height: 153px; border-radius: 20px; background: #f6f1ea; }
+.ccard .lcard__img > img { width: var(--s); height: var(--s); }
+.ccard .lcard__info { gap: 2px; padding: 0 2px; }
+.ccard .lcard__name { font-size: 16px; line-height: 1.5; letter-spacing: -0.16px; white-space: nowrap; }
+.ccard .lcard__spec { font-size: 15px; }
+@media (hover: hover) {
+  .ccard:hover .lcard__img { background: #efe4d6; }
+  .js .ccard[data-reveal].is-in:hover .lcard__img > img, .ccard:hover .lcard__img > img { transform: translate(-50%, -56%) rotate(-4deg); }
+}
+/* Figma 1902:1055 Hover CTA: 브라운 84% · 하단 20px (2026-12-01 Figma에서 4px 내림) */
+.ccard .lcard__more { bottom: 20px; background: rgba(90,51,23,.84); }
+@media (hover: hover) { .ccard .lcard__more:hover { background: var(--c-brown); } }
+.ccard .lcard__link:active .lcard__more { background: #3e220f; }
+.cpage .nutri__tables.is-flash .ntable, .cpage .nutri__tables.is-flash .mtable { animation-name: nutriFlashBrown; }@keyframes nutriFlashBrown { 0% { box-shadow: 0 0 0 0 rgba(90,51,23,0); } 30% { box-shadow: 0 0 0 4px rgba(90,51,23,.18); } 100% { box-shadow: 0 0 0 0 rgba(90,51,23,0); } }
+
+/* ---------- 04. Brand story ---------- */
+.cstory { padding: 260px 0 140px; }
+/* 쿠키 라인 일러스트 (Figma 1318:5646 위치 · 539×342) */
+.ccookie { position: absolute; left: calc(50% + 187px); top: 240px; width: 539px; height: 342px; overflow: visible; pointer-events: none; mix-blend-mode: multiply; }
+.cstory .band { height: 480px; }
+.cstory .band__bg { background: linear-gradient(105.87deg, #f0d3c3 1.65%, #f8e9df 93.55%); }
+.cstory .band__ko { color: var(--c-brown); }
+.cstory .band__en { margin-top: -16px; font-size: 78px; color: #b07a55; }
+.cstory .band__copy { color: #8a5a3b; }
+/* 패키지 (Figma 971:9316 Frame 38: 526×619 · 이미지 617.8×316.5, 21.79° · 그림자 84 113 96 rgba(210,74,0,.22)) */
+.band__pack { left: 534px; top: -6px; }
+.band__pack img {
+  --bs: 84px 113px; --bsb: 48px;
+  position: absolute; left: -47.4px; top: 151.35px; width: 617.8px; height: 316.5px; max-width: none;
+  transform: rotate(21.79deg); filter: drop-shadow(var(--bs) var(--bsb) rgba(210,74,0,.22));
+}
+.band__pack.is-floating img { animation: packFloat 4.6s ease-in-out infinite, bottleSway 4.6s ease-in-out -1.15s infinite; }
+@keyframes packFloat {
+  0%, 100% { translate: 0 0; filter: drop-shadow(var(--bs) var(--bsb) rgba(210,74,0,.22)); }
+  50% { translate: 0 -16px; filter: drop-shadow(var(--bs) calc(var(--bsb) * 1.25) rgba(210,74,0,.11)); }
+}
+
+/* ---------- 05. Features (3D 제품컷 · 흰 배경 multiply) ---------- */
+/* 등장(젤리)·Hover 변형이 있는 래퍼에 multiply 적용 — img에 주면 변형 레이어 안에서만 합성돼 흰 배경 박스가 보임 */
+.cpage .feat__icon { display: flex; align-items: center; justify-content: center; mix-blend-mode: multiply; }
+.cpage .feat__icon img { width: 160px; height: 160px; }
+.cpage .feat--wide .feat__icon img { width: 182px; height: 182px; }
+.cpage .feat { gap: 20px; }
+
+/* ---------- 06. Nutrition — 1단계 카테고리 pill + 2단계 제품 텍스트 탭 (Figma 971:9373) ---------- */
+.cnutri__summary { position: relative; align-items: flex-end; }
+.cnutri__select { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.cpills { display: flex; flex-wrap: wrap; gap: 10px 8px; }
+.cpill { display: inline-flex; align-items: center; gap: 16px; height: 48px; padding: 8px 8px 8px 20px; border-radius: var(--r-pill); background: #fff;
+  font-weight: 500; font-size: 17px; line-height: 1.6; letter-spacing: -0.17px; color: var(--c-ink); transition: background-color .3s, color .3s, box-shadow .3s; }
+.cpill__count { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #f5f5f5; font-size: 13px; color: #808080; transition: background-color .3s, color .3s; }
+.cpill.is-active { background: var(--c-red); color: #fff; font-weight: 700; box-shadow: 0 8px 8px rgba(162,5,0,.16); }
+.cpill.is-active .cpill__count { background: #fff; color: #000; }
+@media (hover: hover) { .cpill:not(.is-active):hover { background: #ffe9e6; } .cpill:not(.is-active):hover .cpill__count { background: #fff; } } /* Hover 시 숫자 원 화이트 (메로나·요플레 그릭 공통) */
+.ctabs { position: relative; padding: 12px 4px; border-bottom: 1px solid #ddd; }
+/* 2단계 탭 좌우 여백 제거 — Figma 971:9393 (끌레도르·요플레 그릭 공통) */
+.cpage .ctabs { padding-inline: 0; }
+.ctabs__list { display: flex; gap: 36px; overflow-x: auto; scrollbar-width: none; }
+.ctabs__list::-webkit-scrollbar { display: none; }
+.ctab { flex: none; font-size: 16px; line-height: 1.6; letter-spacing: -0.16px; color: var(--b-sub); white-space: nowrap; transition: color .3s; }
+.ctab.is-active { font-weight: 500; color: #e51f19; }
+@media (hover: hover) { .ctab:not(.is-active):hover { color: var(--c-ink); } }
+.ctabs__ind { position: absolute; left: 0; bottom: -1px; height: 3px; border-radius: 2px; background: #e51f19; transition: transform .45s var(--ease-out), width .45s var(--ease-out); }
+/* Figma: 기준일은 2단계 탭 라인 위 우측 (라인은 전체 폭) */
+.cnutri__summary .nutri__date { position: absolute; right: 0; bottom: 14px; }
+.cnutri__summary .ctabs__list { padding-right: 200px; }
+.cpage .mrow dd { word-break: keep-all; }
+
+/* =========================================================
+   1024 ~ 1279
+   ========================================================= */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .bh--cledor .bh__sticker { left: 315px; }
+  .cpage .btab { width: calc((100vw - 120px) / 5); }
+  .cgroups { gap: 40px 32px; }
+  .ccookie { left: auto; right: 0; }
+  .band__pack { left: auto; right: -40px; }
+}
+
+/* =========================================================
+   Mobile (≤1023) — 390 기준
+   ========================================================= */
+@media (max-width: 1023px) {
+  /* Hero (Figma 1682:12): 텍스트 → 연출컷 320px(상단 페이드 96px) */
+  .bh--cledor { height: auto; background: #fbf1eb; }
+  .bh--cledor .bh__bg { height: 320px; }
+  .bh--cledor .bh__bg img { top: 0; height: 320px; left: calc(50% - 136px); }
+  .bh--cledor .bh__bg { -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0) 0px, rgba(0,0,0,0.03) 13px, rgba(0,0,0,0.1) 26px, rgba(0,0,0,0.2) 39px, rgba(0,0,0,0.33) 52px, rgba(0,0,0,0.47) 65px, rgba(0,0,0,0.61) 78px, rgba(0,0,0,0.74) 91px, rgba(0,0,0,0.86) 104px, rgba(0,0,0,0.95) 117px, rgba(0,0,0,1) 130px); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0) 0px, rgba(0,0,0,0.03) 13px, rgba(0,0,0,0.1) 26px, rgba(0,0,0,0.2) 39px, rgba(0,0,0,0.33) 52px, rgba(0,0,0,0.47) 65px, rgba(0,0,0,0.61) 78px, rgba(0,0,0,0.74) 91px, rgba(0,0,0,0.86) 104px, rgba(0,0,0,0.95) 117px, rgba(0,0,0,1) 130px); } /* 상단 130px 이징 마스크 */
+  /* 흰 그라데이션(텍스트 가독성용)은 Figma 1682:66처럼 사진 박스(1097px · 좌측 -420px) 기준 → 화면 왼쪽엔 옅은 페이드만 */
+  .bh--cledor .bh__bg::after { display: block; top: 0; left: calc(50% - 615px); right: auto; width: 1097px; }
+  .bh--cledor .bh__inner { gap: 34px; padding: 22px 20px calc(14px + 320px); } /* 좌우 20px (Figma 모바일 여백) */
+  .bh--cledor .bh__text { gap: 32px; }
+  .bh--cledor .bh__head { gap: 6px; }
+  .bh--cledor .bh__title { font-size: 46px; margin-top: 0; }
+  .bh--cledor .bh__cta { border-width: 2px; padding: 13px 20px 13px 24px; font-family: var(--ff-kr); font-weight: 700; line-height: 23px; } /* Figma 1682:2 정수화: 196×53 */
+  .bh--cledor .bh__update { top: auto; bottom: 24px; left: 20px; }
+
+  .cpage .btab { width: auto; }
+
+  /* Line up: 그룹 세로 적층 · 2열 (Figma 1683:9) */
+  .clineup .bhead { margin-bottom: 24px; }
+  .clineup__total { font-size: 13px; }
+  .cgroups { flex-direction: column; flex-wrap: nowrap; gap: 40px; }
+  .cgroup { gap: 14px; }
+  .cgroup__label { gap: 4px; font-size: 20px; letter-spacing: -0.2px; }
+  .cgroup__cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 12px; }
+  .ccard { width: auto; }
+  .ccard .lcard__img { width: 100%; height: auto; aspect-ratio: 1; }
+  .ccard .lcard__img > img { width: calc(var(--s) * 1.0915); height: calc(var(--s) * 1.0915); top: 50%; }
+  .ccard .lcard__name { font-size: 15px; letter-spacing: -0.15px; white-space: normal; }
+  .ccard .lcard__spec { font-size: 12px; }
+
+  /* Story */
+  .cstory { padding: 96px 0 100px; }
+  .ccookie { left: calc(50% + 20px); top: 85px; width: 226px; height: 144px; }
+  .cstory .band { height: 300px; margin: 40px -20px 0; }
+  .cstory .band__bg { height: 272px; }
+  .cstory .band__text { top: 70px; }
+  .cstory .band__ko { font-size: 52px; }
+  .cstory .band__en { margin-top: -8px; font-size: 39px; }
+  .cstory .band__copy { font-size: 14px; letter-spacing: .84px; }
+  /* 라인 아이콘 풀 타일 (Figma 1684:42 · 23.7px · 53.5 간격 · 밴드 기준 23, 66) — 밴드 배경 뒤
+     등장: PC 바나나맛우유 밴드 아이콘과 동일 — 패키지가 떠오를 때(.4s)부터 아이콘 순서대로 Fade + Scale(.85→1) · 바운스 없음
+     (PC 70ms 간격, 아이콘 47개라 35ms 간격으로 전체 약 2s) → 이후 아이콘마다 다른 주기(4~6s)·지연·방향의 미세 플로팅(3~5px · ±2°)
+     spark 아이콘 Soft Twinkle / 화면 밖 일시 정지(.is-off) / 모션 줄이기 정적 */
+  .cband__tile { position: absolute; left: 23px; top: 66px; width: 399px; height: 292px; list-style: none; pointer-events: none; }
+  .cband__tile li { position: absolute; left: var(--x); top: var(--y); width: 24px; height: 24px; opacity: 0; transform: scale(.85);
+    transition: opacity .5s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); transition-delay: calc(.4s + var(--i) * .035s); }
+  .cband__tile img { width: 100%; height: 100%; }
+  .band.is-in .cband__tile li { opacity: 1; transform: none; }
+  /* 등장 후 플로팅·반짝임 반복 효과 제거 (한 번 등장 후 정지) */
+  /* 패키지 (Figma 1684:89 · 248.8×127.5, 21.8°) */
+  .band__pack { left: 0; top: 0; width: 100%; height: 100%; }
+  .band__pack img { --bs: 33.8px 45.5px; --bsb: 19.3px; left: 226.7px; top: 92px; width: 248.8px; height: 127.5px; }
+
+  /* Features */
+  .cpage .feat { gap: 12px; }
+  .cpage .feat__icon { width: 140px; height: 140px; }
+  .cpage .feat__icon img { width: 124px; height: 124px; }
+  .cpage .feat--wide .feat__icon img { width: 142px; height: 142px; }
+
+  /* Nutrition: pill · 제품 탭 가로 스크롤 */
+  .cnutri__summary { align-items: stretch; min-height: 0; }
+  .cnutri__select { width: 100%; gap: 12px; }
+  /* 가로 스크롤(overflow)이 활성 pill 그림자(0 8px 8px → 아래 16px)를 자르던 문제 → 아래 여백으로 그림자 공간 확보, 음수 마진으로 레이아웃 유지 */
+  .cpills { width: calc(100% + 40px); margin: 0 -20px -16px; padding: 0 20px 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cpills::-webkit-scrollbar { display: none; }
+  .cpill { flex: none; height: 40px; gap: 10px; padding: 4px 4px 4px 16px; font-size: 14px; letter-spacing: -0.14px; }
+  .cpill__count { width: 32px; height: 32px; font-size: 12px; }
+  .ctabs { padding: 10px 0; }
+  .ctabs__list { gap: 20px; padding: 0 8px; }
+  .ctab { font-size: 14px; letter-spacing: -0.14px; }
+  .cnutri__summary .nutri__date { position: static; align-self: flex-end; }
+  .cnutri__summary .ctabs__list { padding-right: 8px; }
+  .ctabs.is-overflow { margin-right: -20px; } /* 탭이 넘칠 때만 탭 줄·밑줄을 화면 우측 끝까지 (js/drag-scroll.js) */
+  .ctabs.is-overflow .ctabs__list { padding-right: 20px; } /* 마지막 탭 우측 끝 = 콘텐츠 우측 여백 20px */
+
+  /* Figma 1682:2 정수화 반영 — 행간 px 고정 (소수점 행간 → 정수) */
+  .bh--cledor .crumb li { line-height: 22px; }
+  .bh--cledor .bh__sub { line-height: 22px; }
+  .cpage .bhead__title { line-height: 35px; }
+  .cpage .bhead__label { line-height: 19px; }
+  .ccard .lcard__name { line-height: 23px; }
+  .ccard .lcard__spec { line-height: 19px; }
+  .cstory .band__en { line-height: 41px; }
+  .cstory .band__copy { line-height: 22px; }
+  .ctab { line-height: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cband__tile li { opacity: 1; transform: none; transition: none; }
+  .cband__tile img { animation: none !important; }
+  .band__pack img { animation: none !important; }
+}
+
+/* 태블릿(768~1023): 라인업 카드 2열 → 4열 (요플레 그릭 공용) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cgroup__cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* 대표 제품 배지 (PC · Figma 2556:7926 · 요플레 그릭 2556:7929) — 카드 모서리(20)에 맞춘 radius 20/24, 14px · 모바일은 brand.css 공통 값(시안과 동일) 사용 */
+@media (min-width: 1024px) {
+  .ccard .lcard__badge { border-radius: 20px 0 24px 0; font-size: 14px; letter-spacing: -0.14px; }
+}

@@ -1,0 +1,17 @@
+/* 모바일 프리뷰 오프라인 대체용 — CDN(pretendard-dynamic-subset) 대신 로컬 Variable 폰트 */
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url(fonts/pretendard/PretendardVariable.woff2) format('woff2-variations'),
+       url(fonts/pretendard/PretendardVariable.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url(fonts/pretendard/PretendardVariable.woff2) format('woff2-variations'),
+       url(fonts/pretendard/PretendardVariable.woff2) format('woff2');
+}

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제품소개 | 빙그레</title>
+  <meta name="description" content="바나나맛우유, 메로나, 투게더, 요플레, 붕어싸만코 등 세대를 넘어 사랑받아 온 빙그레의 대표 브랜드와 전체 브랜드를 소개합니다.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;600;800&family=Noto+Sans+KR:wght@700&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="preload" href="assets/fonts/Binggrae2-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css?v=20261203p">
+  <link rel="stylesheet" href="css/base.css?v=20261204a">
+  <link rel="stylesheet" href="css/layout.css?v=20261204a">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/product.css?v=20261204a">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="blind" href="#main">본문 바로가기</a>
+
+<!-- ================= Header (기존 빙그레 GNB 구조) ================= -->
+<header class="header" id="header" data-header>
+  <ul class="header__util">
+    <li><a href="https://srm.bing.co.kr/" target="_blank" rel="noopener"><span>구매포털시스템</span><img src="assets/layout/link_arrow02.png" alt="새 창"></a></li>
+    <li><a href="https://recruit.bing.co.kr/app/web/main/index_new.jsp" target="_blank" rel="noopener"><span>인재채용</span><img src="assets/layout/link_arrow02.png" alt="새 창"></a></li>
+  </ul>
+  <div class="header__main">
+    <h1 class="header__logo">
+      <a href="index.html" aria-label="빙그레 제품소개"><img class="pc-only" src="assets/layout/logo-pc.png" alt="빙그레"><img class="mo-only" src="assets/layout/logo_mo.png" alt="빙그레"></a>
+    </h1>
+    <nav class="gnb" aria-label="주 메뉴" data-gnb>
+      <ul class="gnb__list">
+        <li class="gnb__item"><a class="gnb__link" href="/company/philosophy">회사소개</a>
+          <ul class="gnb__sub">
+            <li><a href="/company/philosophy">경영이념</a></li>
+            <li><a href="/company/business">사업분야</a></li>
+            <li><a href="/company/history">히스토리</a></li>
+            <li><a href="/company/ceo">CEO인사말</a></li>
+            <li><a href="/support/location">사업장소개</a></li>
+          </ul>
+        </li>
+        <li class="gnb__item is-current"><a class="gnb__link" href="index.html" aria-current="page">제품소개</a>
+          <ul class="gnb__sub">
+            <li><a href="#icecream">아이스크림</a></li>
+            <li><a href="#milk">우유·음료</a></li>
+            <li><a href="#yogurt">발효유</a></li>
+            <li><a href="#ambient">상온 제품군</a></li>
+          </ul>
+        </li>
+        <li class="gnb__item"><a class="gnb__link" href="/esg/esg">지속가능경영</a>
+          <ul class="gnb__sub">
+            <li><a href="/esg/esg">지속가능경영 체계</a></li>
+            <li><a href="/esg/eco">Eco-Friendly</a></li>
+            <li><a href="/esg/value">Shared Value</a></li>
+            <li><a href="/esg/global">Global Integrity</a></li>
+            <li><a href="/esg/ethics">윤리준법경영</a></li>
+            <li><a href="/esg/contribution">사회공헌</a></li>
+            <li><a href="/esg/reports">보고서 및 정책</a></li>
+          </ul>
+        </li>
+        <li class="gnb__item"><a class="gnb__link" href="/investment/invest_finance">투자정보</a>
+          <ul class="gnb__sub">
+            <li><a href="/investment/invest_finance">재무정보</a></li>
+            <li><a href="/investment/stocks">주식정보</a></li>
+            <li><a href="/investment/invest_announce">전자공고</a></li>
+            <li><a href="/investment/invest_public">공시정보</a></li>
+            <li><a href="/investment/ir">IR자료실</a></li>
+          </ul>
+        </li>
+        <li class="gnb__item"><a class="gnb__link" href="/news/news_home">뉴스룸</a>
+          <ul class="gnb__sub">
+            <li><a href="/news/news_new">새소식</a></li>
+            <li><a href="/news/news_announced">보도자료</a></li>
+            <li><a href="/news/news_story">빙그레 스토리</a></li>
+            <li><a href="/news/media_font">미디어 라이브러리</a></li>
+          </ul>
+        </li>
+        <li class="gnb__item"><a class="gnb__link" href="/center/service">고객센터</a>
+          <ul class="gnb__sub">
+            <li><a href="/center/service">고객상담</a></li>
+            <li><a href="/center/cyber">사이버 신고센터</a></li>
+            <li><a href="/center/safe">안전신문고</a></li>
+            <li><a href="/support/privacy">개인정보처리방침</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="header__right">
+      <div class="lang" data-lang>
+        <button type="button" class="lang__btn" aria-expanded="false" aria-haspopup="true">KR<img src="assets/layout/lang_btn.png" alt=""></button>
+        <ul class="lang__list">
+          <li><a href="/">KR</a></li>
+          <li><a href="http://eng.bing.co.kr" target="_blank" rel="noopener">EN</a></li>
+        </ul>
+      </div>
+      <button type="button" class="hamburger" aria-label="전체 메뉴 열기" aria-expanded="false" data-hamburger>
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- PC 사이트맵 (기존 사이트 햄버거 메뉴) -->
+<nav class="sitemap" aria-label="전체 메뉴" data-sitemap aria-hidden="true">
+  <ul class="sitemap__list">
+    <li class="sitemap__group"><span class="sitemap__title">회사소개</span>
+      <ul class="sitemap__sub"><li><a href="/company/philosophy">경영이념</a></li><li><a href="/company/business">사업분야</a></li><li><a href="/company/history">히스토리</a></li><li><a href="/company/ceo">CEO인사말</a></li><li><a href="/support/location">사업장 소개</a></li></ul></li>
+    <li class="sitemap__group is-active"><span class="sitemap__title">제품소개</span>
+      <ul class="sitemap__sub"><li><a href="/product/all">전체보기</a></li><li class="is-active"><a href="#icecream">아이스크림</a></li><li><a href="#milk">우유·음료</a></li><li><a href="#yogurt">발효유</a></li><li><a href="#ambient">상온 제품군</a></li></ul></li>
+    <li class="sitemap__group"><span class="sitemap__title">지속가능경영</span>
+      <ul class="sitemap__sub"><li><a href="/esg/esg">지속가능경영 체계</a></li><li><a href="/esg/eco">Eco-Friendly</a></li><li><a href="/esg/value">Shared Value</a></li><li><a href="/esg/global">Global Integrity</a></li><li><a href="/esg/ethics">윤리준법경영</a></li><li><a href="/esg/contribution">사회공헌</a></li><li><a href="/esg/reports">보고서 및 정책</a></li></ul></li>
+    <li class="sitemap__group"><span class="sitemap__title">투자정보</span>
+      <ul class="sitemap__sub"><li><a href="/investment/invest_finance">재무정보</a></li><li><a href="/investment/stocks">주식정보</a></li><li><a href="/investment/invest_announce">전자공고</a></li><li><a href="/investment/invest_public">공시정보</a></li><li><a href="/investment/ir">IR자료실</a></li></ul></li>
+    <li class="sitemap__group"><span class="sitemap__title">뉴스룸</span>
+      <ul class="sitemap__sub"><li><a href="/news/news_home">전체보기</a></li><li><a href="/news/news_new">새소식</a></li><li><a href="/news/news_announced">보도자료</a></li><li><a href="/news/news_story">빙그레 스토리</a></li><li><a href="/news/media_font">미디어 라이브러리</a></li></ul></li>
+    <li class="sitemap__group"><span class="sitemap__title">고객센터</span>
+      <ul class="sitemap__sub"><li><a href="/center/service">고객상담</a></li><li><a href="/center/cyber">사이버 신고센터</a></li><li><a href="/center/safe">안전신문고</a></li><li><a href="/support/privacy">개인정보처리방침</a></li></ul></li>
+  </ul>
+</nav>
+
+<!-- Mobile 메뉴 (기존 사이트 모바일 햄버거) -->
+<div class="m-menu" data-mmenu aria-hidden="true">
+  <div class="m-menu__dim" data-mmenu-close></div>
+  <nav class="m-menu__panel" aria-label="모바일 전체 메뉴">
+    <div class="m-menu__head">
+      <ul class="m-menu__util">
+        <li><a href="https://srm.bing.co.kr/" target="_blank" rel="noopener">구매포털시스템<img src="assets/layout/link_arrow02.png" alt=""></a></li>
+        <li><a href="https://recruit.bing.co.kr/app/web/main/index_new.jsp" target="_blank" rel="noopener">인재채용<img src="assets/layout/link_arrow02.png" alt=""></a></li>
+      </ul>
+      <button type="button" class="m-menu__close" aria-label="메뉴 닫기" data-mmenu-close><img src="assets/layout/ham_close.png" alt=""></button>
+    </div>
+    <ul class="m-menu__body">
+      <li class="m-menu__item"><button type="button" class="m-menu__toggle" aria-expanded="false">회사소개<img src="assets/layout/m_ham_menu_btn.png" alt=""></button>
+        <div class="m-menu__sub"><ul><li><a href="/company/philosophy">경영이념</a></li><li><a href="/company/business">사업분야</a></li><li><a href="/company/history">히스토리</a></li><li><a href="/company/ceo">CEO인사말</a></li><li><a href="/support/location">사업장 소개</a></li></ul></div></li>
+      <li class="m-menu__item is-current"><button type="button" class="m-menu__toggle" aria-expanded="false">제품소개<img src="assets/layout/m_ham_menu_btn.png" alt=""></button>
+        <div class="m-menu__sub"><ul><li class="is-active"><a href="#all-brands">전체보기</a></li><li><a href="#icecream">아이스크림</a></li><li><a href="#milk">우유·음료</a></li><li><a href="#yogurt">발효유</a></li><li><a href="#ambient">상온 제품군</a></li></ul></div></li>
+      <li class="m-menu__item"><button type="button" class="m-menu__toggle" aria-expanded="false">지속가능경영<img src="assets/layout/m_ham_menu_btn.png" alt=""></button>
+        <div class="m-menu__sub"><ul><li><a href="/esg/esg">지속가능경영 체계</a></li><li><a href="/esg/eco">Eco-Friendly</a></li><li><a href="/esg/value">Shared Value</a></li><li><a href="/esg/global">Global Integrity</a></li><li><a href="/esg/ethics">윤리준법경영</a></li><li><a href="/esg/contribution">사회공헌</a></li><li><a href="/esg/reports">보고서 및 정책</a></li></ul></div></li>
+      <li class="m-menu__item"><button type="button" class="m-menu__toggle" aria-expanded="false">투자정보<img src="assets/layout/m_ham_menu_btn.png" alt=""></button>
+        <div class="m-menu__sub"><ul><li><a href="/investment/invest_finance">재무정보</a></li><li><a href="/investment/stocks">주식정보</a></li><li><a href="/investment/invest_announce">전자공고</a></li><li><a href="/investment/invest_public">공시정보</a></li><li><a href="/investment/ir">IR자료실</a></li></ul></div></li>
+      <li class="m-menu__item"><button type="button" class="m-menu__toggle" aria-expanded="false">뉴스룸<img src="assets/layout/m_ham_menu_btn.png" alt=""></button>
+        <div class="m-menu__sub"><ul><li><a href="/news/news_home">전체보기</a></li><li><a href="/news/news_new">새소식</a></li><li><a href="/news/news_announced">보도자료</a></li><li><a href="/news/news_story">빙그레 스토리</a></li><li><a href="/news/media_font">미디어 라이브러리</a></li></ul></div></li>
+      <li class="m-menu__item"><button type="button" class="m-menu__toggle" aria-expanded="false">고객센터<img src="assets/layout/m_ham_menu_btn.png" alt=""></button>
+        <div class="m-menu__sub"><ul><li><a href="/center/service">FAQ</a></li><li><a href="/center/service_email">1:1 문의하기</a></li><li><a href="/center/cyber">사이버 신고센터</a></li><li><a href="/center/safe">안전신문고</a></li><li><a href="/support/privacy">개인정보처리방침</a></li></ul></div></li>
+    </ul>
+    <div class="m-menu__foot">
+      <ul class="m-menu__lang"><li class="is-on"><a href="/">KR</a></li><li><a href="/en/">EN</a></li></ul>
+      <a href="/support/location">사업장 소개</a>
+    </div>
+  </nav>
+</div>
+
+<main class="page" id="main">
+
+  <!-- ================= 01. Hero ================= -->
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="hero__bg">
+      <picture>
+        <source media="(max-width: 1023px)" srcset="assets/img/hero-bg-m.jpg" width="800" height="1680">
+        <img src="assets/img/hero-bg.jpg" width="3840" height="2486" alt="바나나맛우유, 투게더, 요플레, 따옴, 더:단백, 끌레도르, 붕어싸만코, 메로나 등 빙그레 대표 제품 연출컷" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero__leaf" aria-hidden="true"></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__cover" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__top">
+        <nav class="breadcrumb" aria-label="현재 위치">
+          <img class="breadcrumb__home" src="assets/icon/home.svg" alt="홈">
+          <img class="breadcrumb__sep" src="assets/icon/breadcrumb-arrow.svg" alt="">
+          <span class="breadcrumb__cur">제품소개</span>
+        </nav>
+        <h2 class="hero__title" id="hero-title">제품소개</h2>
+      </div>
+      <div class="hero__bottom">
+        <ul class="hero__stats">
+          <li class="stat" data-reveal style="--d:.9s"><p class="stat__label">보유 브랜드</p><p class="stat__value"><strong class="stat__num" data-count="107">107</strong><span class="stat__unit">브랜드</span></p></li>
+          <li class="stat" data-reveal style="--d:1s"><p class="stat__label">수출 국가</p><p class="stat__value"><strong class="stat__num" data-count="30">30</strong><span class="stat__plus">+</span><span class="stat__unit">개국</span></p></li>
+          <li class="stat" data-reveal style="--d:1.1s"><p class="stat__label">세대를 이어온 브랜드</p><p class="stat__value"><strong class="stat__num" data-count="21">21</strong><span class="stat__unit">브랜드</span></p></li>
+          <li class="stat" data-reveal style="--d:1.2s"><p class="stat__label stat__label--gothic">가공유 브랜드파워 1위</p><p class="stat__value"><strong class="stat__num" data-count="19">19</strong><span class="stat__unit stat__unit--gothic">년 연속</span></p></li>
+        </ul>
+        <p class="hero__update" data-reveal style="--d:1.3s">
+          <span class="hero__update-label"><img src="assets/icon/clock.svg" alt=""><span><span class="mo-only">제품 정보 </span>최종 업데이트</span></span>
+          <time datetime="2026-11-12">2026.11.12</time>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02. Binggrae Icons (대표 브랜드) ================= -->
+  <section class="icons" aria-labelledby="icons-title">
+    <!-- 스마일 일러스트: 진입 시 곡선 → 별 팔 순서로 그려짐 (주력 브랜드 페이지 다른 브랜드 일러스트와 동일 인터랙션) -->
+    <div class="icons__deco" aria-hidden="true"><svg class="icons__deco-svg" viewBox="-30 -30 578.674 361.472" fill="none" xmlns:xlink="http://www.w3.org/1999/xlink" focusable="false" data-smile-draw><defs><mask id="icons-smile-mask" maskUnits="userSpaceOnUse" x="-60" y="-60" width="640" height="420"><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M26.4037 102.812C31.7155 137.356 45.8517 169.944 67.4455 197.428C89.0392 224.911 117.36 246.358 149.669 259.697C181.979 273.035 217.184 277.813 251.88 273.568C286.577 269.324 319.591 256.2 347.731 235.467" stroke-width="64" data-t0="0" data-t1=".55"/><path d="M415.1 102.8 L363.6 6.0" stroke-width="64" data-t0="0.50" data-t1="0.72"/><path d="M415.1 102.8 L491.3 24.0" stroke-width="64" data-t0="0.59" data-t1="0.81"/><path d="M415.1 102.8 L513.6 150.8" stroke-width="64" data-t0="0.68" data-t1="0.90"/><path d="M415.1 102.8 L399.9 211.3" stroke-width="64" data-t0="0.77" data-t1="0.99"/><path d="M415.1 102.8 L307.2 121.8" stroke-width="64" data-t0="0.86" data-t1="1.08"/></g></mask></defs><g class="icons__deco-art"><g id="Group">
+<path id="Vector" d="M26.4037 102.812C31.7155 137.356 45.8517 169.944 67.4455 197.428C89.0392 224.911 117.36 246.358 149.669 259.697C181.979 273.035 217.184 277.813 251.88 273.568C286.577 269.324 319.591 256.2 347.731 235.467" stroke-width="52.8" stroke-linecap="round" stroke="#FFF6F6"/>
+<g id="Vector_2">
+<use xlink:href="#stroke0_0_4" fill="#FFF6F6"/>
+<mask id="stroke1_0_4" fill="white">
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M396.234 126.929L396.941 126.554L349.252 36.8784L348.545 37.254L347.839 37.6295L395.528 127.305L396.234 126.929ZM348.545 37.254L349.252 36.8784C346.234 31.2042 348.388 24.1583 354.064 21.1411L353.688 20.4348L353.313 19.7285C346.857 23.1603 344.406 31.1749 347.839 37.6295L348.545 37.254ZM353.688 20.4348L354.064 21.1411L381.52 6.54483L381.144 5.83849L380.769 5.13216L353.313 19.7285L353.688 20.4348ZM381.144 5.83849L381.52 6.54483C387.196 3.52767 394.243 5.68187 397.26 11.3562L397.966 10.9806L398.673 10.6051C395.24 4.15049 387.224 1.70027 380.769 5.13216L381.144 5.83849ZM397.966 10.9806L397.26 11.3562L444.949 101.032L445.656 100.656L446.362 100.28L398.673 10.6051L397.966 10.9806ZM445.656 100.656L444.949 101.032C447.967 106.706 445.813 113.752 440.137 116.769L440.513 117.475L440.888 118.182C447.344 114.75 449.795 106.735 446.362 100.28L445.656 100.656ZM440.513 117.475L440.137 116.769L412.681 131.365L413.056 132.071L413.432 132.778L440.888 118.182L440.513 117.475ZM413.056 132.071L412.681 131.365C407.005 134.382 399.958 132.228 396.941 126.554L396.234 126.929L395.528 127.305C398.961 133.759 406.977 136.21 413.432 132.778L413.056 132.071Z" fill="#FFF6F6" mask="url(#stroke1_0_4)"/>
+</g>
+<g id="Vector_3">
+<use xlink:href="#stroke2_0_4" fill="#FFF6F6"/>
+<mask id="stroke3_0_4" fill="white">
+<use xlink:href="#stroke2_0_4"/>
+</mask>
+<path d="M386.333 92.3202L386.909 92.8759L457.473 19.8171L456.897 19.2614L456.322 18.7057L385.758 91.7645L386.333 92.3202ZM456.897 19.2614L457.473 19.8171C461.938 15.1942 469.306 15.0656 473.929 19.5299L474.485 18.9545L475.041 18.3791C469.782 13.301 461.401 13.4472 456.322 18.7057L456.897 19.2614ZM474.485 18.9545L473.929 19.5299L496.298 41.1275L496.854 40.552L497.41 39.9766L475.041 18.3791L474.485 18.9545ZM496.854 40.552L496.298 41.1275C500.922 45.5918 501.05 52.9584 496.585 57.5814L497.161 58.137L497.736 58.6927C502.815 53.4342 502.669 45.0547 497.41 39.9766L496.854 40.552ZM497.161 58.137L496.585 57.5814L426.021 130.64L426.597 131.196L427.172 131.751L497.736 58.6927L497.161 58.137ZM426.597 131.196L426.021 130.64C421.556 135.263 414.188 135.392 409.565 130.927L409.009 131.503L408.453 132.078C413.713 137.156 422.093 137.01 427.172 131.751L426.597 131.196ZM409.009 131.503L409.565 130.927L387.196 109.33L386.64 109.905L386.084 110.481L408.453 132.078L409.009 131.503ZM386.64 109.905L387.196 109.33C382.572 104.865 382.444 97.4988 386.909 92.8759L386.333 92.3202L385.758 91.7645C380.679 97.023 380.825 105.403 386.084 110.481L386.64 109.905Z" fill="#FFF6F6" mask="url(#stroke3_0_4)"/>
+</g>
+<g id="Vector_4">
+<use xlink:href="#stroke4_0_4" fill="#FFF6F6"/>
+<mask id="stroke5_0_4" fill="white">
+<use xlink:href="#stroke4_0_4"/>
+</mask>
+<path d="M416.194 72.2104L415.844 72.9294L507.144 117.452L507.495 116.733L507.845 116.014L416.545 71.4914L416.194 72.2104ZM507.495 116.733L507.144 117.452C512.921 120.269 515.32 127.236 512.503 133.012L513.222 133.362L513.941 133.713C517.146 127.143 514.417 119.219 507.845 116.014L507.495 116.733ZM513.222 133.362L512.503 133.012L498.871 160.956L499.59 161.307L500.309 161.657L513.941 133.713L513.222 133.362ZM499.59 161.307L498.871 160.956C496.053 166.732 489.086 169.131 483.308 166.314L482.958 167.033L482.607 167.752C489.178 170.956 497.104 168.228 500.309 161.657L499.59 161.307ZM482.958 167.033L483.308 166.314L392.008 121.791L391.658 122.51L391.307 123.229L482.607 167.752L482.958 167.033ZM391.658 122.51L392.008 121.791C386.231 118.974 383.832 112.007 386.65 106.231L385.931 105.881L385.211 105.53C382.006 112.101 384.735 120.025 391.307 123.229L391.658 122.51ZM385.931 105.881L386.65 106.231L400.281 78.287L399.562 77.9364L398.843 77.5857L385.211 105.53L385.931 105.881ZM399.562 77.9364L400.281 78.287C403.099 72.5109 410.066 70.1121 415.844 72.9294L416.194 72.2104L416.545 71.4914C409.974 68.2869 402.048 71.0153 398.843 77.5857L399.562 77.9364Z" fill="#FFF6F6" mask="url(#stroke5_0_4)"/>
+</g>
+<g id="Vector_5">
+<use xlink:href="#stroke6_0_4" fill="#FFF6F6"/>
+<mask id="stroke7_0_4" fill="white">
+<use xlink:href="#stroke6_0_4"/>
+</mask>
+<path d="M444.551 94.391L443.759 94.2797L429.621 194.855L430.414 194.966L431.206 195.078L445.343 94.5024L444.551 94.391ZM430.414 194.966L429.621 194.855C428.727 201.219 422.842 205.653 416.476 204.759L416.365 205.551L416.254 206.343C423.494 207.36 430.188 202.317 431.206 195.078L430.414 194.966ZM416.365 205.551L416.476 204.759L385.683 200.432L385.572 201.224L385.46 202.016L416.254 206.343L416.365 205.551ZM385.572 201.224L385.683 200.432C379.318 199.537 374.883 193.653 375.777 187.289L374.985 187.178L374.193 187.066C373.175 194.306 378.22 200.999 385.46 202.016L385.572 201.224ZM374.985 187.178L375.777 187.289L389.915 86.7137L389.123 86.6024L388.33 86.4911L374.193 187.066L374.985 187.178ZM389.123 86.6024L389.915 86.7137C390.809 80.3498 396.694 75.9157 403.06 76.8101L403.171 76.0179L403.282 75.2257C396.042 74.2083 389.348 79.2519 388.33 86.4911L389.123 86.6024ZM403.171 76.0179L403.06 76.8101L433.853 81.1371L433.965 80.3449L434.076 79.5527L403.282 75.2257L403.171 76.0179ZM433.965 80.3449L433.853 81.1371C440.219 82.0315 444.653 87.9158 443.759 94.2797L444.551 94.391L445.343 94.5024C446.361 87.2631 441.316 80.57 434.076 79.5527L433.965 80.3449Z" fill="#FFF6F6" mask="url(#stroke7_0_4)"/>
+</g>
+<g id="Vector_6">
+<use xlink:href="#stroke8_0_4" fill="#FFF6F6"/>
+<mask id="stroke9_0_4" fill="white">
+<use xlink:href="#stroke8_0_4"/>
+</mask>
+<path d="M432.215 128.209L432.076 127.421L332.038 145.058L332.177 145.846L332.316 146.633L432.354 128.997L432.215 128.209ZM332.177 145.846L332.038 145.058C325.708 146.174 319.672 141.948 318.556 135.619L317.768 135.758L316.98 135.897C318.25 143.096 325.116 147.903 332.316 146.633L332.177 145.846ZM317.768 135.758L318.556 135.619L313.156 105L312.368 105.139L311.58 105.278L316.98 135.897L317.768 135.758ZM312.368 105.139L313.156 105C312.04 98.6713 316.267 92.6359 322.597 91.5199L322.458 90.7321L322.319 89.9443C315.119 91.2136 310.311 98.0787 311.58 105.278L312.368 105.139ZM322.458 90.7321L322.597 91.5199L422.634 73.8836L422.495 73.0958L422.356 72.3079L322.319 89.9443L322.458 90.7321ZM422.495 73.0958L422.634 73.8836C428.964 72.7676 435.001 76.9937 436.117 83.3225L436.905 83.1836L437.693 83.0447C436.423 75.8454 429.557 71.0385 422.356 72.3079L422.495 73.0958ZM436.905 83.1836L436.117 83.3225L441.517 113.941L442.305 113.802L443.092 113.663L437.693 83.0447L436.905 83.1836ZM442.305 113.802L441.517 113.941C442.633 120.27 438.406 126.305 432.076 127.421L432.215 128.209L432.354 128.997C439.554 127.728 444.362 120.863 443.092 113.663L442.305 113.802Z" fill="#FFF6F6" mask="url(#stroke9_0_4)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_4" d="M348.545 37.254L396.234 126.929C399.46 132.994 406.991 135.296 413.056 132.071L440.513 117.475C446.578 114.251 448.881 106.72 445.656 100.656L397.966 10.9806C394.741 4.91618 387.21 2.61397 381.144 5.83849L353.688 20.4348C347.623 23.6593 345.32 31.1895 348.545 37.254Z"/>
+<path id="stroke2_0_4" d="M456.897 19.2614L386.333 92.3202C381.561 97.2609 381.699 105.134 386.64 109.905L409.009 131.503C413.951 136.274 421.825 136.137 426.597 131.196L497.161 58.137C501.933 53.1963 501.795 45.3232 496.854 40.552L474.485 18.9545C469.544 14.1833 461.669 14.3207 456.897 19.2614Z"/>
+<path id="stroke4_0_4" d="M507.495 116.733L416.194 72.2104C410.02 69.1995 402.574 71.7631 399.562 77.9364L385.931 105.881C382.919 112.054 385.483 119.499 391.658 122.51L482.958 167.033C489.132 170.044 496.579 167.48 499.59 161.307L513.222 133.362C516.233 127.189 513.669 119.744 507.495 116.733Z"/>
+<path id="stroke6_0_4" d="M430.414 194.966L444.551 94.391C445.507 87.5895 440.767 81.3008 433.965 80.3449L403.171 76.0179C396.368 75.062 390.079 79.8008 389.123 86.6024L374.985 187.178C374.029 193.979 378.769 200.268 385.572 201.224L416.365 205.551C423.168 206.507 429.458 201.768 430.414 194.966Z"/>
+<path id="stroke8_0_4" d="M332.177 145.846L432.215 128.209C438.98 127.016 443.497 120.566 442.305 113.802L436.905 83.1836C435.712 76.4196 429.261 71.9031 422.495 73.0958L322.458 90.7321C315.693 91.9248 311.175 98.375 312.368 105.139L317.768 135.758C318.961 142.522 325.412 147.038 332.177 145.846Z"/>
+</defs></g></svg></div>
+    <div class="container">
+      <header class="icons__head sec-head">
+        <p class="sec-head__label" data-reveal>BINGGRAE ICONS</p>
+        <h2 class="sec-head__title" id="icons-title" data-reveal style="--d:.1s">빙그레를 대표하는 맛</h2>
+        <p class="sec-head__desc" data-reveal style="--d:.2s">세대를 넘어 사랑받아 온 빙그레의 대표 브랜드와<br class="mo-only"> 각 브랜드가 지닌 이야기를 소개합니다.</p>
+      </header>
+    </div>
+
+    <div class="container">
+      <div class="showcase">
+
+        <!-- Row 1 · 바나나맛우유 -->
+        <article class="brand-row brand-row--vl" style="--row-h:444px" data-brand-row>
+          <div class="visual pc-only" data-visual aria-hidden="true">
+            <div class="visual__photo" style="--x:-84px;--y:-157px;--w:572px;--h:758px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 572 758" width="572" height="758" aria-hidden="true"><defs><clipPath id="shape-banana"><path d="M438.553 0C450.229 2.38633e-06 459.693 9.47625 459.693 21.1658V52.9145C459.693 58.589 457.459 63.7377 453.828 67.5383L548.875 355.609C561.706 355.958 572 366.475 572 379.405V403.729C572 412.222 567.556 419.67 560.873 423.885L508.98 719.805C507.631 730.606 503.573 740.147 497.065 747.006C490.538 753.885 481.602 758 470.674 758H101.326C90.3979 758 81.4624 753.885 74.9347 747.006C68.4267 740.147 64.3693 730.606 63.0202 719.805L11.1249 423.885C4.44278 419.669 2.19869e-07 412.221 0 403.729V379.405C3.34772e-07 366.476 10.2927 355.96 23.122 355.609L118.17 67.5383C114.54 63.7379 112.307 58.5884 112.307 52.9145V21.1658C112.307 9.47625 121.771 8.52312e-08 133.447 0L438.553 0Z"/></clipPath></defs><g clip-path="url(#shape-banana)"><g><image class="visual__zoom" href="assets/photo/banana.jpg" x="-885.75" y="0.00" width="2063.49" height="758.00" preserveAspectRatio="none"/></g></g></svg></div></div>
+            <div class="visual__sticker" style="--x:328px;--y:-142px;--w:174px;--h:174px;--i:0"><div class="visual__sticker-in" data-parallax="0.06"><img src="assets/sticker/banana-badge.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:499px;--y:-85px;--w:135px;--h:130px;--i:1"><div class="visual__sticker-in" data-parallax="0.09"><img src="assets/sticker/banana-lettering.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:389px;--y:29px;--w:171px;--h:133px;--i:2"><div class="visual__sticker-in" data-parallax="0.05"><img src="assets/sticker/banana-label.svg" alt=""></div></div>
+          </div>
+          <div class="m-visual mo-only" style="--vh:420px;--mt:56px" data-visual aria-hidden="true">
+            <div class="m-visual__stage is-clip"><div class="visual visual--mo">
+              <div class="visual__photo" style="--x:36px;--y:0px;--w:317px;--h:420px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 317 420" width="317" height="420" aria-hidden="true"><defs><clipPath id="shape-banana_m"><path d="M243.044 0C249.515 1.32224e-06 254.76 5.25069 254.76 11.7277V29.3194C254.76 32.4636 253.522 35.3164 251.509 37.4223L304.184 197.039C311.295 197.233 317 203.06 317 210.224V223.702C317 228.408 314.537 232.535 310.833 234.87L282.074 398.836C281.327 404.821 279.078 410.108 275.471 413.908C271.854 417.72 266.902 420 260.845 420H56.1546C50.0981 420 45.1461 417.72 41.5285 413.908C37.9218 410.108 35.6732 404.821 34.9255 398.836L6.16535 234.87C2.46217 232.535 1.2185e-07 228.407 0 223.702V210.224C1.85529e-07 203.06 5.70419 197.234 12.8141 197.039L65.4892 37.4223C63.4773 35.3165 62.2399 32.4632 62.2399 29.3194V11.7277C62.2399 5.25069 67.4852 4.72257e-08 73.9556 0L243.044 0Z"/></clipPath></defs><g clip-path="url(#shape-banana_m)"><g><image class="visual__zoom" href="assets/photo/banana.jpg" x="-490.88" y="0.00" width="1143.58" height="420.00" preserveAspectRatio="none"/></g></g></svg></div></div>
+              <div class="visual__sticker" style="--x:224px;--y:18px;--w:96px;--h:96px;--i:0"><div class="visual__sticker-in"><img src="assets/sticker/banana-badge.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:306px;--y:74px;--w:75px;--h:71px;--i:1"><div class="visual__sticker-in"><img src="assets/sticker/banana-lettering.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:258px;--y:133px;--w:96px;--h:73px;--i:2"><div class="visual__sticker-in"><img src="assets/sticker/banana-label.svg" alt=""></div></div>
+            </div></div>
+          </div>
+          <div class="brand-row__text" style="--tag-bg:#fff9e8;--tag-line:#ffe38a;--tag-ink:#9c710b">
+            <div class="brand-row__copy">
+              <h3 class="brand-row__name" data-reveal style="--d:0.2s">바나나맛우유</h3>
+              <p class="brand-row__sub" data-reveal style="--d:0.38s">바나나맛 가공우유</p>
+              <ul class="tags">
+                <li class="tag" data-reveal style="--d:0.58s">국내산 원유&nbsp;<span class="en">85%</span>&nbsp;이상 함유</li>
+                <li class="tag" data-reveal style="--d:0.70s"><span class="en">HACCP</span>&nbsp;인증</li>
+                <li class="tag" data-reveal style="--d:0.82s"><span class="en">19</span>년 연속 브랜드 파워(<span class="en">K-BPI</span>)&nbsp;<span class="en">1</span>위</li>
+              </ul>
+            </div>
+            <a class="cta" href="brand.html" data-reveal style="--d:1.04s">브랜드 소개<img class="cta__icon" src="assets/icon/arrow-right.svg" alt=""></a>
+          </div>
+        </article>
+
+        <!-- Row 2 · 메로나 -->
+        <article class="brand-row brand-row--vr" data-brand-row>
+          <div class="visual pc-only" data-visual aria-hidden="true">
+            <div class="visual__photo" style="--x:642px;--y:-74px;--w:738px;--h:585px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 738 585" width="738" height="585" aria-hidden="true"><defs><clipPath id="shape-melona"><path d="M0 288 C0 187.191 0 136.786 19.6188 98.2817 C36.876 64.4125 64.4125 36.876 98.2817 19.6188 C136.786 0 187.191 0 288 0 L450 0 C550.809 0 601.214 0 639.718 19.6188 C673.587 36.876 701.124 64.4125 718.381 98.2817 C738 136.786 738 187.191 738 288 L738 297 C738 397.809 738 448.214 718.381 486.718 C701.124 520.587 673.587 548.124 639.718 565.381 C601.214 585 550.809 585 450 585 L288 585 C187.191 585 136.786 585 98.2817 565.381 C64.4125 548.124 36.876 520.587 19.6188 486.718 C0 448.214 0 397.809 0 297 L0 288 Z"/></clipPath></defs><g clip-path="url(#shape-melona)"><g><image class="visual__zoom" href="assets/photo/melona.jpg" x="-138.97" y="-117.00" width="1279.44" height="840.89" preserveAspectRatio="none"/></g></g></svg></div></div>
+            <div class="visual__sticker" style="--x:639px;--y:-136px;--w:187px;--h:187px;--i:0"><div class="visual__sticker-in" data-parallax="0.07"><img src="assets/sticker/melona-since.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:519px;--y:-39px;--w:159px;--h:134px;--i:1"><div class="visual__sticker-in" data-parallax="0.1"><img src="assets/sticker/melona-lettering.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:582px;--y:56px;--w:184px;--h:144px;--i:2"><div class="visual__sticker-in" data-parallax="0.05"><img src="assets/sticker/melona-oval.svg" alt=""></div></div>
+          </div>
+          <div class="m-visual mo-only" style="--vh:285px;--mt:110px" data-visual aria-hidden="true">
+            <div class="m-visual__stage"><div class="visual visual--mo">
+              <div class="visual__photo" style="--x:20px;--y:0px;--w:350px;--h:285px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 350 285" width="350" height="285" aria-hidden="true"><defs><clipPath id="shape-melona_m"><path d="M0 140.8 C0 91.5154 0 66.8731 9.59143 48.0488 C18.0283 31.4906 31.4906 18.0283 48.0488 9.59143 C66.8731 0 91.5154 0 140.8 0 L209.2 0 C258.485 0 283.127 0 301.951 9.59143 C318.509 18.0283 331.972 31.4906 340.409 48.0488 C350 66.8731 350 91.5154 350 140.8 L350 144.2 C350 193.485 350 218.127 340.409 236.951 C331.972 253.509 318.509 266.972 301.951 275.409 C283.127 285 258.485 285 209.2 285 L140.8 285 C91.5154 285 66.8731 285 48.0488 275.409 C31.4906 266.972 18.0283 253.509 9.59143 236.951 C0 218.127 0 193.485 0 144.2 L0 140.8 Z"/></clipPath></defs><g clip-path="url(#shape-melona_m)"><g><image class="visual__zoom" href="assets/photo/melona.jpg" x="-65.91" y="-57.00" width="606.78" height="409.66" preserveAspectRatio="none"/></g></g></svg></div></div>
+              <div class="visual__sticker" style="--x:57px;--y:-30px;--w:91px;--h:91px;--i:0"><div class="visual__sticker-in"><img src="assets/sticker/melona-since.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:4px;--y:17px;--w:77px;--h:65px;--i:1"><div class="visual__sticker-in"><img src="assets/sticker/melona-lettering.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:0px;--y:76px;--w:84px;--h:70px;--i:2"><div class="visual__sticker-in"><img src="assets/sticker/melona-oval.svg" alt=""></div></div>
+            </div></div>
+          </div>
+          <div class="brand-row__text" style="--tag-bg:#f5fbee;--tag-line:#c9e8a1;--tag-ink:#4a7711">
+            <div class="brand-row__copy">
+              <h3 class="brand-row__name" data-reveal style="--d:0.2s">메로나</h3>
+              <p class="brand-row__sub" data-reveal style="--d:0.38s">메론맛 아이스크바의 대표 브랜드</p>
+              <ul class="tags">
+                <li class="tag" data-reveal style="--d:0.58s">고급 과일 메론의 맛</li>
+                <li class="tag" data-reveal style="--d:0.70s">전 세계&nbsp;<span class="en">30</span>개국 이상 진출</li>
+                <li class="tag" data-reveal style="--d:0.82s">메로나룩·메로나라떼로 확장된 컬처 아이콘</li>
+              </ul>
+            </div>
+            <a class="cta" href="merona.html" data-reveal style="--d:1.04s">브랜드 소개<img class="cta__icon" src="assets/icon/arrow-right.svg" alt=""></a>
+          </div>
+        </article>
+
+        <!-- Row 3 · 투게더 -->
+        <article class="brand-row brand-row--vl" data-brand-row>
+          <div class="visual pc-only" data-visual aria-hidden="true">
+            <div class="visual__photo" style="--x:-180px;--y:-108px;--w:720px;--h:640px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 720 640" width="720" height="640" aria-hidden="true"><defs><clipPath id="shape-together"><path d="M0 360C0 161.177 161.177 0 360 0C558.823 0 720 161.177 720 360V594C720 619.405 699.405 640 674 640H64C28.6538 640 0 611.346 0 576V360Z"/></clipPath><filter id="noise-together" x="-40" y="-40" width="800" height="720" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix" /> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /> <feTurbulence type="fractalNoise" baseFrequency="0.66666668653488159 0.66666668653488159" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 " /> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(89, 56, 26, 0.08)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_7_4"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter></defs><g clip-path="url(#shape-together)"><g filter="url(#noise-together)"><image class="visual__zoom" href="assets/photo/together.jpg" x="-297.00" y="-101.42" width="1344.00" height="840.84" preserveAspectRatio="none"/></g></g></svg></div></div>
+            <div class="visual__sticker" style="--x:303px;--y:-135px;--w:184px;--h:163px;--i:0"><div class="visual__sticker-in" data-parallax="0.07"><img src="assets/sticker/together-since.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:444px;--y:-35px;--w:204px;--h:153px;--i:1"><div class="visual__sticker-in" data-parallax="0.1"><img src="assets/sticker/together-half.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:396px;--y:119px;--w:208px;--h:135px;--i:2"><div class="visual__sticker-in" data-parallax="0.05"><img src="assets/sticker/together-lettering.svg" alt=""></div></div>
+          </div>
+          <div class="m-visual mo-only" style="--vh:312px;--mt:103px" data-visual aria-hidden="true">
+            <div class="m-visual__stage"><div class="visual visual--mo">
+              <div class="visual__photo" style="--x:20px;--y:0px;--w:350px;--h:311px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 350 311" width="350" height="311" aria-hidden="true"><defs><clipPath id="shape-together_m"><path d="M0 175C0 78.3502 78.3502 0 175 0C271.65 0 350 78.3502 350 175V288.575C350 300.96 339.96 311 327.575 311H31.2C13.9687 311 0 297.031 0 279.8V175Z"/></clipPath><filter id="noise-together_m" x="-40" y="-40" width="430" height="391" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix" /> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /> <feTurbulence type="fractalNoise" baseFrequency="1.3675212860107422 1.3675212860107422" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 " /> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(89, 56, 26, 0.08)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_7_4"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter></defs><g clip-path="url(#shape-together_m)"><g filter="url(#noise-together_m)"><image class="visual__zoom" href="assets/photo/together.jpg" x="-144.38" y="-49.28" width="653.34" height="408.60" preserveAspectRatio="none"/></g></g></svg></div></div>
+              <div class="visual__sticker" style="--x:189px;--y:-23px;--w:90px;--h:79px;--i:0"><div class="visual__sticker-in"><img src="assets/sticker/together-since.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:265px;--y:49px;--w:100px;--h:75px;--i:1"><div class="visual__sticker-in"><img src="assets/sticker/together-half.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:269px;--y:-8px;--w:101px;--h:66px;--i:2"><div class="visual__sticker-in"><img src="assets/sticker/together-lettering.svg" alt=""></div></div>
+            </div></div>
+          </div>
+          <div class="brand-row__text" style="--tag-bg:#fbf7f1;--tag-line:#e8d1b0;--tag-ink:#6d4812">
+            <div class="brand-row__copy">
+              <h3 class="brand-row__name" data-reveal style="--d:0.2s">투게더</h3>
+              <p class="brand-row__sub" data-reveal style="--d:0.38s">원유로 만든 정통 아이스크림</p>
+              <ul class="tags">
+                <li class="tag" data-reveal style="--d:0.58s">국내 최초 원유로 만든 정통 아이스크림</li>
+                <li class="tag" data-reveal style="--d:0.70s">국산 우유&nbsp;<span class="en">2</span>배 농축</li>
+                <li class="tag" data-reveal style="--d:0.82s">바닐라맛 아이스크림의 대명사</li>
+              </ul>
+            </div>
+            <a class="cta" href="#" data-reveal style="--d:1.04s">브랜드 소개<img class="cta__icon" src="assets/icon/arrow-right.svg" alt=""></a>
+          </div>
+        </article>
+
+        <!-- Row 4 · 요플레 -->
+        <article class="brand-row brand-row--vr" data-brand-row>
+          <div class="visual pc-only" data-visual aria-hidden="true">
+            <div class="visual__photo" style="--x:639px;--y:-90px;--w:790px;--h:604px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 790 604" width="790" height="604" aria-hidden="true"><defs><clipPath id="shape-yoplait"><path d="M10.5884 175.647C-39.3695 327.093 92.2385 506.434 304.543 576.217C516.848 646 729.454 579.799 779.412 428.353C829.37 276.907 697.762 97.5658 485.457 27.7831C273.152 -41.9997 60.5464 24.2014 10.5884 175.647Z"/></clipPath><filter id="noise-yoplait" x="-40" y="-40" width="870" height="684" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix" /> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /> <feTurbulence type="fractalNoise" baseFrequency="0.66666668653488159 0.66666668653488159" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 " /> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(89, 56, 26, 0.08)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_7_4"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter></defs><g clip-path="url(#shape-yoplait)"><g filter="url(#noise-yoplait)"><image class="visual__zoom" href="assets/photo/yoplait.jpg" x="-341.37" y="-255.39" width="1434.73" height="1022.39" preserveAspectRatio="none"/></g></g></svg></div></div>
+            <div class="visual__sticker" style="--x:677px;--y:-109px;--w:140px;--h:165px;--i:0"><div class="visual__sticker-in" data-parallax="0.07"><img src="assets/sticker/yoplait-since.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:535px;--y:-17px;--w:158px;--h:130px;--i:1"><div class="visual__sticker-in" data-parallax="0.1"><img src="assets/sticker/yoplait-lettering.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:571px;--y:93px;--w:182px;--h:182px;--i:2"><div class="visual__sticker-in" data-parallax="0.05"><img src="assets/sticker/yoplait-strawberry.svg" alt=""></div></div>
+          </div>
+          <div class="m-visual mo-only" style="--vh:296px;--mt:80px" data-visual aria-hidden="true">
+            <div class="m-visual__stage"><div class="visual visual--mo">
+              <div class="visual__photo" style="--x:20px;--y:29px;--w:350px;--h:267px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 350 267" width="350" height="267" aria-hidden="true"><defs><clipPath id="shape-yoplait_m"><path d="M4.69108 77.6454C-17.4422 144.592 40.8652 223.871 134.924 254.718C228.983 285.566 323.176 256.302 345.309 189.355C367.442 122.408 309.135 43.1292 215.076 12.2816C121.017 -18.5661 26.8244 10.6983 4.69108 77.6454Z"/></clipPath><filter id="noise-yoplait_m" x="-40" y="-40" width="430" height="347" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"> <feFlood flood-opacity="0" result="BackgroundImageFix" /> <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" /> <feTurbulence type="fractalNoise" baseFrequency="1.4512841701507568 1.4512841701507568" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" /> <feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" /> <feComponentTransfer in="alphaNoise" result="coloredNoise1"> <feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 " /> </feComponentTransfer> <feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" /> <feFlood flood-color="rgba(89, 56, 26, 0.08)" result="color1Flood" /> <feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" /> <feMerge result="effect1_noise_7_4"> <feMergeNode in="shape" /> <feMergeNode in="color1" /> </feMerge> </filter></defs><g clip-path="url(#shape-yoplait_m)"><g filter="url(#noise-yoplait_m)"><image class="visual__zoom" href="assets/photo/yoplait.jpg" x="-151.24" y="-112.90" width="635.64" height="451.95" preserveAspectRatio="none"/></g></g></svg></div></div>
+              <div class="visual__sticker" style="--x:83px;--y:0px;--w:64px;--h:76px;--i:0"><div class="visual__sticker-in"><img src="assets/sticker/yoplait-since.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:13px;--y:12px;--w:72px;--h:60px;--i:1"><div class="visual__sticker-in"><img src="assets/sticker/yoplait-lettering.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:4px;--y:65px;--w:84px;--h:84px;--i:2"><div class="visual__sticker-in"><img src="assets/sticker/yoplait-strawberry.svg" alt=""></div></div>
+            </div></div>
+          </div>
+          <div class="brand-row__text" style="--tag-bg:#fef3f4;--tag-line:#f8bfc1;--tag-ink:#823d40">
+            <div class="brand-row__copy">
+              <h3 class="brand-row__name" data-reveal style="--d:0.2s">요플레</h3>
+              <p class="brand-row__sub" data-reveal style="--d:0.38s"><span class="en">1983</span>년 출시된 대표 발효유 브랜드</p>
+              <ul class="tags">
+                <li class="tag" data-reveal style="--d:0.58s">대한민국 최초의 떠먹는 요거트</li>
+                <li class="tag" data-reveal style="--d:0.70s">프랑스&nbsp;<span class="en">SODIMA</span>사 기술 제휴</li>
+                <li class="tag" data-reveal style="--d:0.82s"><span class="en">2024</span>년 당 함량&nbsp;<span class="en">20%</span>&nbsp;저감</li>
+                <li class="tag" data-reveal style="--d:0.94s"><span class="en">40</span>년 넘게 사랑받은 국민 요거트</li>
+              </ul>
+            </div>
+            <a class="cta" href="#" data-reveal style="--d:1.16s">브랜드 소개<img class="cta__icon" src="assets/icon/arrow-right.svg" alt=""></a>
+          </div>
+        </article>
+
+        <!-- Row 5 · 붕어싸만코 -->
+        <article class="brand-row brand-row--vl" data-brand-row>
+          <div class="visual pc-only" data-visual aria-hidden="true">
+            <div class="visual__photo" style="--x:-206px;--y:-58px;--w:789px;--h:564px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 789 564" width="789" height="564" aria-hidden="true"><defs><clipPath id="shape-ssamanco"><path d="M2.0929 359.227C-8.91524 336.859 26.8235 320.044 32.2522 311.405C27.4267 302.304 1.64051 282.404 5.10883 260.498C8.57715 238.593 30.2918 208.049 53.3637 180.281C76.4356 152.514 111.119 118.576 143.842 93.8935C176.564 69.2113 214.264 47.6143 249.399 32.188C284.535 16.7616 322.234 4.42047 354.957 1.33519C387.679 -1.75008 415.728 -0.207444 445.435 13.6763C475.141 27.56 517.214 71.8338 532.896 84.6377C549.786 76.3074 596.231 49.6198 626.39 38.3585C656.55 27.0973 693.042 13.2135 713.852 16.7616C734.662 20.3096 749.591 38.3585 751.551 59.9555C753.512 81.5524 733.757 112.405 725.916 146.343C718.075 180.281 703.297 220.853 704.805 263.584C706.312 306.315 721.091 364.935 734.964 402.421C748.837 439.907 782.766 468.292 787.742 488.809C792.719 509.326 782.465 522.747 765.123 525.832C747.781 528.918 706.765 515.034 683.693 507.321C660.621 499.607 646.446 489.272 626.39 479.553C606.334 469.834 574.516 454.254 563.056 448.7C552.802 459.19 527.317 488.346 505.753 507.321C484.189 526.295 458.554 557.148 433.371 562.856C408.188 568.563 380.592 551.594 354.957 541.259C329.321 530.923 304.741 507.783 279.558 501.15C254.375 494.517 234.319 510.406 204.16 501.15C174.001 491.894 132.23 469.217 98.6026 445.615C64.975 422.013 13.101 381.596 2.0929 359.227Z"/></clipPath></defs><g clip-path="url(#shape-ssamanco)"><g><image class="visual__zoom" href="assets/photo/ssamanco.jpg" x="-267.52" y="-60.00" width="1079.54" height="686.98" preserveAspectRatio="none"/></g></g></svg></div></div>
+            <div class="visual__sticker" style="--x:342px;--y:-118px;--w:169px;--h:233px;--i:0"><div class="visual__sticker-in" data-parallax="0.07"><img src="assets/sticker/ssamanco-since.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:445px;--y:26px;--w:205px;--h:134px;--i:1"><div class="visual__sticker-in" data-parallax="0.1"><img src="assets/sticker/ssamanco-pill.svg" alt=""></div></div>
+            <div class="visual__sticker" style="--x:408px;--y:152px;--w:158px;--h:120px;--i:2"><div class="visual__sticker-in" data-parallax="0.05"><img src="assets/sticker/ssamanco-lettering.svg" alt=""></div></div>
+          </div>
+          <div class="m-visual mo-only" style="--vh:287px;--mt:80px" data-visual aria-hidden="true">
+            <div class="m-visual__stage"><div class="visual visual--mo">
+              <div class="visual__photo" style="--x:20px;--y:37px;--w:350px;--h:250px"><div class="visual__photo-in"><svg class="visual__svg" viewBox="0 0 350 250" width="350" height="250" aria-hidden="true"><defs><clipPath id="shape-ssamanco_m"><path d="M0.92841 159.232C-3.9548 149.317 11.8989 141.864 14.3071 138.034C12.1665 134 0.72773 125.179 2.26627 115.469C3.80482 105.759 13.4374 92.2202 23.6721 79.9119C33.9068 67.6036 49.2922 52.5602 63.8081 41.6195C78.3239 30.6788 95.0472 21.1056 110.633 14.2677C126.219 7.42978 142.943 1.95943 157.459 0.591841C171.974 -0.775746 184.417 -0.0919523 197.595 6.06219C210.773 12.2163 229.436 31.8412 236.393 37.5167C243.885 33.8242 264.488 21.9946 277.866 17.0029C291.245 12.0112 307.433 5.85705 316.664 7.42978C325.896 9.0025 332.518 17.0029 333.388 26.576C334.257 36.1491 325.494 49.825 322.016 64.8684C318.538 79.9119 311.982 97.8957 312.651 116.837C313.32 135.778 319.875 161.762 326.03 178.378C332.184 194.994 347.235 207.576 349.442 216.671C351.65 225.765 347.101 231.714 339.408 233.082C331.715 234.449 313.521 228.295 303.286 224.876C293.051 221.457 286.763 216.876 277.866 212.568C268.97 208.26 254.855 201.354 249.771 198.892C245.223 203.542 233.918 216.465 224.352 224.876C214.786 233.287 203.414 246.963 192.243 249.493C181.072 252.023 168.83 244.501 157.459 239.92C146.087 235.338 135.183 225.081 124.012 222.141C112.841 219.201 103.944 226.244 90.5653 222.141C77.1867 218.038 58.6573 207.986 43.7401 197.524C28.8229 187.062 5.81162 169.147 0.92841 159.232Z"/></clipPath></defs><g clip-path="url(#shape-ssamanco_m)"><g><image class="visual__zoom" href="assets/photo/ssamanco.jpg" x="-154.46" y="-34.73" width="504.46" height="320.78" preserveAspectRatio="none"/></g></g></svg></div></div>
+              <div class="visual__sticker" style="--x:237px;--y:0px;--w:80px;--h:110px;--i:0"><div class="visual__sticker-in"><img src="assets/sticker/ssamanco-since.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:277px;--y:76px;--w:97px;--h:63px;--i:1"><div class="visual__sticker-in"><img src="assets/sticker/ssamanco-pill.svg" alt=""></div></div>
+              <div class="visual__sticker" style="--x:277px;--y:136px;--w:75px;--h:57px;--i:2"><div class="visual__sticker-in"><img src="assets/sticker/ssamanco-lettering.svg" alt=""></div></div>
+            </div></div>
+          </div>
+          <div class="brand-row__text" style="--tag-bg:#fef5ee;--tag-line:#f7ca9e;--tag-ink:#68431f">
+            <div class="brand-row__copy">
+              <h3 class="brand-row__name" data-reveal style="--d:0.2s">붕어싸만코</h3>
+              <p class="brand-row__sub" data-reveal style="--d:0.38s">붕어 모양의 팥 아이스크림</p>
+              <ul class="tags">
+                <li class="tag" data-reveal style="--d:0.58s">여름에도 즐기는 붕어빵</li>
+                <li class="tag" data-reveal style="--d:0.70s">싸만코 = '싸고 많고'</li>
+                <li class="tag" data-reveal style="--d:0.82s">사계절 사랑받는 국민 간식</li>
+                <li class="tag" data-reveal style="--d:0.94s">꼬리까지 꽉 찬 팥앙금</li>
+              </ul>
+            </div>
+            <a class="cta" href="#" data-reveal style="--d:1.16s">브랜드 소개<img class="cta__icon" src="assets/icon/arrow-right.svg" alt=""></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03. Marquee ribbons ================= -->
+  <div class="ribbon" data-ribbon aria-hidden="true">
+    <img class="ribbon__shape" src="assets/img/marquee-bg.svg" alt="">
+    <div class="tape tape--dark"><div class="tape__track" data-marquee="1" data-speed="38">
+      <div class="tape__seq">
+        <span class="tape__word">SMILE WITH BINGGRAE</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--grad">SINCE 1967</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--dim">SMILE WITH BINGGRAE :)</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--grad">SINCE 1967</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--dim">SMILE WITH BINGGRAE :)</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--grad">SINCE 1967</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--dim">SMILE WITH BINGGRAE :)</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--grad">SINCE 1967</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--dim">SMILE WITH BINGGRAE :)</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--grad">SINCE 1967</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--dim">SMILE WITH BINGGRAE</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--grad">SINCE 1967</span><i class="tape__div"></i>
+        <span class="tape__word">SMILE WITH BINGGRAE</span><i class="tape__div"></i>
+        <span class="tape__word tape__word--grad">SINCE 1967</span><i class="tape__div"></i>
+      </div>
+    </div></div>
+    <div class="tape tape--grad"><div class="tape__track" data-marquee="-1" data-speed="46" data-phase="335">
+      <div class="tape__seq"><span class="tape__brands">바나나맛우유   ·   메로나   ·   투게더   ·   붕어싸만코   ·   요플레   ·   비비빅   ·   빵또아   ·   더위사냥   ·   누가바   ·   아카페라   ·   끌레도르   ·   더:단백   ·   요맘때   ·   부라보   ·   꽃게랑   ·   엑설런트   ·   따옴   ·   쥬시쿨   ·   </span></div>
+    </div></div>
+  </div>
+
+  <!-- ================= 04. All brands ================= -->
+  <section class="brands" id="all-brands" aria-labelledby="brands-title">
+    <div class="container">
+      <header class="sec-head">
+        <p class="sec-head__label" data-reveal>ALL BRANDS</p>
+        <h2 class="sec-head__title" id="brands-title" data-reveal style="--d:.1s">전체 브랜드</h2>
+      </header>
+
+      <div class="brands__filters" data-reveal style="--d:.2s">
+        <div class="chips" data-chips>
+          <div class="chips__scroll" data-chips-scroll>
+            <div class="tabs" role="tablist" aria-label="제품 유형" data-tabs>
+              <span class="tabs__indicator" data-tab-indicator aria-hidden="true"></span>
+              <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="brand-grid" data-cat="all"><span class="tab__name">전체</span><span class="tab__count">106</span></button>
+              <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="brand-grid" data-cat="ice" id="icecream"><span class="tab__name">아이스크림</span><span class="tab__count">44</span></button>
+              <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="brand-grid" data-cat="milk" id="milk"><span class="tab__name">우유·음료</span><span class="tab__count">35</span></button>
+              <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="brand-grid" data-cat="yogurt" id="yogurt"><span class="tab__name">발효유</span><span class="tab__count">17</span></button>
+              <button type="button" class="tab tab--wide" role="tab" aria-selected="false" aria-controls="brand-grid" data-cat="ambient" id="ambient"><span class="tab__name tab__name--sm">상온 제품군</span><span class="tab__count">10</span></button>
+            </div>
+          </div>
+        </div>
+        <form class="search" role="search" data-search>
+          <label class="blind" for="brand-search">제품명 또는 브랜드명 검색</label>
+          <input class="search__input" id="brand-search" type="search" placeholder="찾으시는 제품명 · 브랜드명을 입력해 주세요" autocomplete="off">
+          <span class="search__actions">
+            <button class="search__clear" type="button" aria-label="검색어 지우기" hidden data-search-clear><img src="assets/icon/search-clear.svg" alt=""></button>
+            <button class="search__btn" type="submit" aria-label="검색"><img src="assets/icon/search.svg" alt=""></button>
+          </span>
+        </form>
+      </div>
+
+      <ul class="brands__grid" id="brand-grid" role="tabpanel" aria-live="polite" data-grid></ul>
+
+      <div class="brands__more">
+        <button type="button" class="more" data-more>
+          <span class="more__label">더보기</span><span class="more__count" data-more-count>8 / 45</span><img class="more__icon" src="assets/icon/chevron-down.svg" alt="">
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= Footer (기존 빙그레 푸터) ================= -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__left">
+      <img class="footer__logo" src="assets/layout/footer-logo.png" alt="빙그레">
+      <ul class="footer__links">
+        <li><a href="/support/privacy">개인정보처리방침</a></li>
+        <li><a href="/support/location">오시는길</a></li>
+      </ul>
+      <address>
+        <span class="footer__text">경기도 남양주시 다산동 4344-3 / 경기도 남양주시 다산순환로 45(다산동)</span>
+        <span class="footer__text">고객 문의 : 080.022.0056 / 월~금(공휴일 제외) 09:00~17:30</span>
+      </address>
+      <a class="footer__mail" href="/center/service_email">이메일 상담 바로가기</a>
+      <p class="footer__copy">Binggrae Co.,Ltd. All rights reserved</p>
+      <div class="footer__channels">
+        <div class="channel"><p class="channel__title">Social 채널</p>
+          <ul class="channel__list">
+            <li><a href="https://www.instagram.com/binggraekorea/" target="_blank" rel="noopener" aria-label="빙그레 인스타그램"><img src="assets/layout/footer-icon-insta.png" alt=""></a></li>
+            <li><a href="https://www.youtube.com/channel/UCOmz8eDBQ04h6i0_8p_V7eg" target="_blank" rel="noopener" aria-label="빙그레 유튜브"><img src="assets/layout/footer-icon-youtube.png" alt=""></a></li>
+            <li><a href="https://brand.naver.com/binggrae" target="_blank" rel="noopener" aria-label="빙그레몰"><img src="assets/layout/footer-icon-bing.png" alt=""></a></li>
+          </ul>
+        </div>
+        <div class="channel"><p class="channel__title">Global 채널</p>
+          <ul class="channel__list">
+            <li><a href="https://www.instagram.com/binggrae.global/" target="_blank" rel="noopener" aria-label="빙그레 글로벌 인스타그램"><img src="assets/layout/footer-icon-insta.png" alt=""></a></li>
+            <li><a href="https://www.tiktok.com/@binggrae.official" target="_blank" rel="noopener" aria-label="빙그레 틱톡"><img src="assets/layout/footer-icon-tiktok.png" alt=""></a></li>
+            <li><a href="https://www.youtube.com/@OMG_omyguide" target="_blank" rel="noopener" aria-label="OMG 유튜브"><img src="assets/layout/footer-icon-omg.png" alt=""></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__right">
+      <section class="report" aria-labelledby="report-title">
+        <h3 class="report__title" id="report-title">빙그레 임직원 및 종사자 온라인 제보센터</h3>
+        <ul>
+          <li class="report__item"><a href="/center/cyber"><span class="report__desc">빙그레 임직원의 부당한 요구<br>또는 업무처리, 인권고충, 기타 부정행위</span><span class="report__btn">제보하기</span></a></li>
+          <li class="report__item"><a href="/center/safe"><span class="report__desc">빙그레 종사자의 유해위험요소<br>및 안전 보건에 관한 의견</span><span class="report__btn">제보하기</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</footer>
+
+<div class="aside-top" data-aside-top>
+  <button type="button" class="aside-top__btn aside-top__down" aria-label="맨 아래로" data-todown><img src="assets/layout/fix_arrow.png" alt=""></button>
+  <button type="button" class="aside-top__btn aside-top__up" aria-label="맨 위로" data-totop><img src="assets/layout/fix_arrow.png" alt=""></button>
+</div>
+
+<script src="js/drag-scroll.js?v=20261203c"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js?v=20261203f"></script>
+</body>
+</html>

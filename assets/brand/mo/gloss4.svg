@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8.64444" height="29.6444" viewBox="0 0 8.64444 29.6444" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#234;&#180;&#145;&#237;&#131;&#157; &#194;&#183; &#235;&#179;&#180;&#236;&#154;&#184; &#236;&#138;&#164;&#237;&#142;&#152;&#237;&#129;&#152;&#235;&#159;&#172;" opacity="0.55" filter="url(#filter0_f_0_17)" style="mix-blend-mode:screen">
+<ellipse cx="4.32222" cy="14.8222" rx="2.72222" ry="13.2222" fill="url(#paint0_radial_0_17)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_17" x="0" y="0" width="8.64444" height="29.6444" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.8" result="effect1_foregroundBlur_0_17"/>
+</filter>
+<radialGradient id="paint0_radial_0_17" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(4.32222 14.8222) scale(2.72222 13.2222)">
+<stop stop-color="#FFFAE6" stop-opacity="0.9"/>
+<stop offset="0.5" stop-color="#FFFAE6" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#FFFAE6" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

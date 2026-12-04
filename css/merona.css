@@ -1,0 +1,283 @@
+/* =========================================================
+   주력 브랜드 · 메로나 — desktop 2121:382(1920) / mobile 2431:477(390)
+   brand.css(바나나맛우유) 위에 메로나 차이만 덮어씀 · 인터랙션 가이드 Figma 2526:563 / 2526:883
+   ========================================================= */
+.mpage {
+  --b-cream: #ecfae2;        /* 히어로 */
+  --b-cream-2: #f2f9e2;      /* 레시피·뉴스 */
+  --m-story: #f1fae8;        /* 브랜드 스토리 · 라인업 카드 */
+  --b-green: #426b1f;        /* 히어로 CTA */
+  --m-green: #577f17;        /* 영양정보 보기 버튼 */
+  --b-news-line: #dcebc8;
+  --m-line: #b5e097;         /* 타임라인 축 */
+}
+
+/* =========================================================
+   01. Hero — 왼쪽 흰 그라데이션 대신 Figma 2121:397 흐린 원형 글로우
+   ========================================================= */
+.mh .bh__bg::after { display: none; }
+.mh__glow {
+  position: absolute; left: calc(50% - 960px - 413px); top: -440px; width: 1746px; height: 1747px;
+  background: url(../assets/merona/hero-glow.svg) center / 100% 100% no-repeat; pointer-events: none;
+}
+.mh .bh__update { background: rgba(42,107,31,.08); }
+/* SINCE 1992 물결 배지 (Figma 2225:638 · 회전 6° 포함 export) */
+.mh .bh__sticker { left: 239.69px; top: 270px; width: 172px; height: 172px; }
+
+/* =========================================================
+   03. Line up — 카테고리 4그룹 · 16종 (Figma 2238:2)
+   ========================================================= */
+.mlineup .bhead { margin-bottom: 48px; }
+.mgroups { display: flex; flex-direction: column; gap: 56px; }
+.mgroups__row { display: flex; align-items: flex-start; gap: 44px; }
+.mgroup { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.mgroup__label { display: flex; gap: 6px; font-weight: 700; font-size: 28px; line-height: 1.4; letter-spacing: -0.28px; color: var(--c-ink); }
+.mgroup__count { font-family: var(--ff-en); font-weight: 600; color: var(--c-red); }
+.mgroup__cards { display: flex; flex-wrap: wrap; gap: 32px 16px; max-width: 1200px; list-style: none; }
+.mcard { width: 153px; gap: 12px; }
+.mcard .lcard__link { gap: 12px; }
+.mcard .lcard__img { height: 153px; border-radius: 20px; background: var(--m-story); }
+.mcard .lcard__img > img:first-of-type { width: var(--iw); height: var(--iw); object-fit: contain; }
+.mcard .lcard__info { gap: 2px; padding: 0 0 0 2px; }
+.mcard .lcard__name { font-size: 16px; letter-spacing: -0.16px; }
+.mcard .lcard__spec { font-size: 15px; }
+.mcard .lcard__more { bottom: 20px; background: rgba(87,127,23,.84); }
+@media (hover: hover) {
+  .mcard:hover .lcard__img { background: #e2f3cf; }
+  .mcard .lcard__more:hover { background: var(--m-green); }
+}
+.mcard .lcard__link:active .lcard__more { background: #3f5e0f; }
+.mlineup__total { align-self: flex-end; font-size: 13px; line-height: 1.6; color: var(--b-sub); white-space: nowrap; }
+
+/* =========================================================
+   04. Brand story
+   ========================================================= */
+.mstory { background: var(--m-story); }
+/* 메론 라인 일러스트 (Figma 2269:2 · export 원점 = 섹션 기준 x1123 y181) · Line Draw는 JS */
+.mdeco { position: absolute; left: calc(50% + 163px); top: 181px; width: 540px; height: 464px; pointer-events: none; }
+.mdeco__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* 타이포 밴드 (Figma 2121:536) */
+.mstory .band__bg { background: linear-gradient(105.87deg, #ceeaba, #e7f6dd); }
+.mstory .band__en { color: #90a807; }
+.mstory .band__copy { color: #4f6921; }
+/* 메로나 바 (Figma 2121:676 · image 185 627×181, -21.79°) — Soft Floating은 바나나맛우유 단지와 동일 규칙, 그림자만 그린 */
+.mband__bar { left: 586px; top: 88px; width: 650px; height: 401px; }
+.mband__bar img { width: 627px; height: 181px; filter: drop-shadow(var(--bs) var(--bsb) rgba(76,140,20,.32)); }
+.mband__bar.is-floating img { animation: mbarFloat 4.6s ease-in-out infinite, bottleSway 4.6s ease-in-out -1.15s infinite; }
+@keyframes mbarFloat {
+  0%, 100% { translate: 0 0; filter: drop-shadow(var(--bs) var(--bsb) rgba(76,140,20,.32)); }
+  50% { translate: 0 -16px; filter: drop-shadow(var(--bs) calc(var(--bsb) * 1.25) rgba(76,140,20,.16)); }
+}
+
+/* 스토리 행 — 점선 연결선(Figma 2121:592, story rows 좌표로 변환) */
+.mstory .srows__line { left: -744px; top: -330px; width: 2440px; height: 2582px; }
+.srows__front { position: absolute; left: -744px; top: -330px; width: 2440px; height: 2582px; overflow: visible; z-index: 2; pointer-events: none; }
+.mstory .bsticker img { filter: none; } /* export에 스티커 그림자 포함 */
+.mstory .bsticker { z-index: 3; }
+/* 깜빡임 방지(PC·모바일 공통): 섬네일·스티커와 점선을 각각 별도 레이어로 — 점선이 다시 그려져도 사진은 다시 그리지 않음 */
+.mstory .srow__photo, .mstory .bsticker, .mstory .mplane, .mstory .srows__line, .mstory .srows__front { will-change: transform; }
+@media (hover: hover) {
+  .mstory .bsticker { pointer-events: auto; }
+  .mstory .bsticker.is-in:hover img, .mstory .bsticker.is-pop:hover img { animation: stickerWobble .6s var(--ease-std); }
+}
+
+/* 1992 (텍스트 왼쪽 · 사진 오른쪽) */
+.srow--1992 .srow__photo { height: 560px; }
+.srow--1992 .hl { top: 129.5px; width: 125px; }
+.bsticker--club { left: 32.18px; top: 4px; width: 131.35px; height: 165.21px; }
+.bsticker--tv { left: 433.72px; top: 356.58px; width: 239.28px; height: 236.85px; }
+
+/* GLOBAL (원형 사진 + 위성 배지 + 3D 비행기) */
+.mstory .srow--global .srow__photo { width: 608px; height: 608px; border-radius: 50%; }
+.mstory .srow--global .hl { left: 0; top: 91px; width: 174px; }
+.bsticker--sat { left: -33px; top: 435px; width: 186px; height: 186px; }
+.mplane { position: absolute; left: 490px; top: 80px; z-index: 3; width: 182px; height: 182px; margin: 0; pointer-events: none; }
+.mplane img { display: block; width: 100%; height: 100%; }
+/* 비행기·위성 배지: 점선이 해당 위치에 닿는 순간 '뿅' 튀어나옴 (JS · data-pop → .is-pop) · 선이 되감기면 다시 들어감 */
+.js [data-pop] { opacity: 0; scale: .2; transition: opacity .18s ease, scale .55s cubic-bezier(.34, 1.8, .5, 1); }
+.js [data-pop].is-pop { opacity: 1; scale: 1; }
+.js .bsticker--sat[data-pop] { transition-delay: 0s; }
+.mplane.is-pop img { animation: planeFloat 3.6s ease-in-out .7s infinite; }
+.mplane.is-paused img { animation-play-state: paused; }
+@keyframes planeFloat { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -6px; rotate: -1.5deg; } }
+
+/* CULTURE (아이스바 모양 사진 · 아래 → 위 마스크 리빌) */
+.srow--culture { justify-content: space-between; }
+.srow--culture .srow__text { flex: none; width: 536px; }
+.srow--culture .hl { left: 210px; top: 91px; width: 181px; }
+.mshape { width: 554px; height: 740px; border-radius: 0; overflow: visible; }
+.mshape img { width: 100%; height: 100%; object-fit: contain; }
+.js .mshape { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(.65, 0, .35, 1); }
+.js .mshape.is-in { clip-path: inset(-2% 0 0 0); }
+.js .mshape img { transform: scale(1.1); transform-origin: 50% 100%; }
+.js .mshape.is-in img { transform: none; }
+.bsticker--olttae { left: 353.96px; top: 92px; width: 198.07px; height: 159px; }
+
+/* 타임라인 (Figma 2121:622) — 축 연두 · 원형 섬네일 140 */
+.mstory .tl__axis, .mstory .tl__item::before { background: var(--m-line); }
+.mstory .tl__ring { background: var(--m-story); }
+.mstory .tl__thumb { left: 46px; top: 11px; width: 140px; height: 140px; border-radius: 50%; transform: none; }
+.mstory .tl__item--up .tl__thumb { left: 45.5px; top: 194px; }
+.js .mstory .tl.is-in .tl__thumb { transform: none; }
+@media (hover: hover) { .mstory .tl.is-settled .tl__item:hover .tl__thumb { transform: scale(1.12); } }
+/* PC 연혁 등장 속도 완화 — 항목 간격 .45s → .65s(축 라인도 같은 값으로 함께 느려짐), 항목별 페이드·팝 .5/.6s → .7/.8s (모바일은 기존 유지) */
+@media (min-width: 1024px) {
+  .mstory .tl { --tl-step: .65s; }
+  .js .mstory .tl__item > * { transition-duration: .7s, .8s; }
+}
+
+/* =========================================================
+   05. Features — 3D 아이콘(Figma 원본 크기·위치)
+   ========================================================= */
+.mfeatures .feat__icon { --k: 1; position: relative; }
+.mfeatures .feat__icon img { position: absolute; left: calc(var(--fl) * var(--k)); top: calc(var(--ft) * var(--k)); width: calc(var(--fw) * var(--k)); height: calc(var(--fw) * var(--k)); max-width: none; }
+
+/* =========================================================
+   06. Nutrition — 맛 선택 칩 (Figma 2121:763 / 2431:891)
+   ========================================================= */
+/* 영양정보 맛 선택: brand.css .pills/.pill 그대로 사용 (Figma 2121:763 · 2026-12-04 2단계 탭 → 칩 1단계) */
+
+/* =========================================================
+   07. Media — 영상 3개: PC 콘텐츠 영역 안 정적 3열 (캐러셀 컨트롤 미노출)
+   ========================================================= */
+/* 섬네일 테두리 (Figma 2121:907 #060100 · 2121:913 #327937, 안쪽 6px / 모바일 4.38px) — 이미지 위 · Hover 딤 아래 */
+.vcard__line { position: absolute; inset: 0; z-index: 2; border: 6px solid var(--vline); border-radius: inherit; pointer-events: none; }
+@media (max-width: 1023px) { .vcard__line { border-width: 4.38px; } }
+@media (min-width: 1024px) {
+  .mmedia { padding-bottom: 106px; }
+  .mmedia .cctrl { display: none; }
+  .mmedia .mtrack { cursor: default; }
+}
+
+/* =========================================================
+   08. Recipe / 10. News — Hover 그라데이션 연두
+   ========================================================= */
+.mpage .rcard__thumb::after, .mpage .nthumb::after { background: linear-gradient(rgba(178,230,110,0), rgba(178,230,110,.8)); }
+/* 맛의 재발견: 하단 그라데이션 채도 살짝 높임 (HSL 86° · 채도 70% → 78%) */
+.mpage .rcard__thumb::after { background: linear-gradient(rgba(175,235,96,0), rgba(175,235,96,.8)); }
+.recipe__more[hidden] { display: none; }
+
+/* =========================================================
+   1024 ~ 1279
+   ========================================================= */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .mh .bh__sticker { left: 279.69px; }
+  .mgroup__cards { max-width: 100%; }
+  .mdeco { left: auto; right: -60px; }
+  .srow--1992 .srow__photo { aspect-ratio: 608 / 560; }
+  .mstory .srow--global .srow__photo { width: 46vw; height: auto; aspect-ratio: 1; }
+  .mshape { width: 40vw; height: auto; aspect-ratio: 554 / 740; }
+  .srow--culture .srow__text { width: auto; flex: 1; }
+  .srows__front, .bsticker--club, .bsticker--tv, .bsticker--sat, .bsticker--olttae, .mplane { display: none; }
+}
+
+/* =========================================================
+   Mobile (≤1023) — Figma 2431:477 (390)
+   ========================================================= */
+@media (max-width: 1023px) {
+  .mh { background: var(--m-story); }
+  .mh__glow { display: none; }
+  .mh .bh__bg img { left: calc(50% - 109px); }
+
+  /* Line up */
+  .mlineup__head { flex-direction: row; align-items: flex-end; }
+  .mgroups { gap: 40px; }
+  .mgroups__row { flex-direction: column; gap: 40px; }
+  .mgroup { width: 100%; gap: 16px; }
+  .mgroup__label { gap: 5px; font-size: 20px; letter-spacing: -0.2px; }
+  .mgroup__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .mcard { width: auto; }
+  .mcard .lcard__img { height: auto; aspect-ratio: 1; border-radius: 20px; }
+  .mcard .lcard__img > img:first-of-type { width: calc(var(--is) * 90%); height: auto; aspect-ratio: 1; top: 50%; }
+  .mcard .lcard__name { font-size: 15px; letter-spacing: -0.15px; }
+  .mcard .lcard__spec { font-size: 12px; letter-spacing: -0.12px; }
+
+  /* Story */
+  .mdeco { left: calc(50% - 22.44px); top: 6.28px; width: 218px; height: 315px; }
+  .mstory .band__bg { background: linear-gradient(97.25deg, #ceeaba 5.5%, #e7f6dd 108%); }
+  .mband__bar { left: 102px; top: 210px; width: 325px; height: 201px; }
+  .mband__bar img { --bs: 35px 47px; --bsb: 20px; width: 313.5px; height: 90.5px; }
+  .mstory .srows__line-mo { left: -20px; top: -251px; width: 390px; height: 2110px; }
+  .mstory .band__copy { white-space: nowrap; } /* Figma 2433:493 캡션 폭 314 · 한 줄 유지 (2026-12-03 문구 변경) */
+  .mstory .srows__front-mo { z-index: 2; } /* 사진(.srow z-index 1) 위로 지나가는 점선 앞 구간 */
+  .mstory .srow--global { z-index: auto; } /* 섬네일은 앞 점선 아래, 위성 배지·비행기(z 3)는 점선 위 — 마스크 없이 시안 겹침 순서 구현(깜빡임 방지) */
+  .mstory .srows__line-mo--path { -webkit-mask-image: none; mask-image: none; will-change: transform; } /* 세로 마스크 대신 JS가 경로 순서대로 그림 · 별도 레이어로 분리해 점선 다시 그리기가 섬네일에 영향 주지 않게 */
+  .srow--1992 .srow__media, .srow--culture .srow__media { order: -1; }
+  .srow--1992, .srow--culture { flex-direction: column; align-items: stretch; gap: 32px; }
+  .srow--1992 .srow__media { height: 321px; }
+  /* 1992: 사진과 스티커 분리 — 사진(원형 아이리스) → 스티커 순차 팝 등장 (바나나맛우유와 동일 방식) · Figma 2433:497 */
+  .srow--1992 .srow__photo { position: absolute; left: 36px; top: 5px; width: 314px; height: 289px; border-radius: 0; overflow: visible; }
+  .bsticker--club { left: 28.6px; top: 14.4px; width: 73.4px; height: 92.3px; }
+  .bsticker--tv { left: 192.4px; top: 173.7px; width: 163px; height: 161.4px; }
+  .srow--1992 .srow__photo img, .mstory .srow--global .srow__photo img { object-fit: contain; }
+  .mstory .srow--global .srow__media { height: 300px; }
+  .mstory .srow--global .srow__photo { position: absolute; left: 20px; top: 0; width: 310px; height: 300px; border-radius: 0; overflow: visible; }
+  .bsticker--sat { left: 25px; top: 219px; width: 87px; height: 87px; }
+  .mplane { left: 249px; top: 75px; width: 106px; height: 106px; }
+  .srow--culture .srow__media { height: 320px; }
+  .mshape { position: absolute; left: 55px; top: 0; width: 240px; height: 320px; }
+  .bsticker--olttae { left: 208.1px; top: 39.8px; width: 85.7px; height: 68.8px; } /* 사진과 분리해 순차 팝 등장 · Figma 2433:576 */
+  .srow--culture .srow__text { width: auto; padding-left: 84px; }
+  .srow--1992 .hl { top: 92px; width: 89px; } /* Figma 2431:690 — 제목 마지막 줄 하단에 걸치도록(제목 끝 −10px) */
+  .mstory .srow--global .hl { left: 0; top: 63px; width: 124px; }
+  .srow--culture .hl { left: 0; top: 92px; width: 129px; } /* Figma 2431:701 기준 위치(제목 끝 −10px) */
+  .mstory .tl__thumb, .mstory .tl__item--up .tl__thumb { width: 84px; height: 84px; }
+
+  /* Features */
+  .mfeatures .feat__icon { --k: .7778; }
+
+  /* Nutrition */
+  .mnutri__summary { min-height: 0; margin-bottom: 12px; } /* Figma 2431:891 summary 64 · tables 간격 12 */
+}
+
+@media (prefers-reduced-motion: reduce) { .js [data-pop] { opacity: 1; scale: 1; transition: none; } }
+
+/* 대표 제품 배지 (PC · Figma 2556:7923) — 카드 모서리(20)에 맞춘 radius 20/24, 14px · 모바일은 brand.css 공통 값(시안과 동일) 사용 */
+@media (min-width: 1024px) {
+  .mcard .lcard__badge { border-radius: 20px 0 24px 0; font-size: 14px; letter-spacing: -0.14px; }
+}
+
+/* ===== 키비주얼 설명문(.bh__desc) 등장: 반동·계단 착지 없이 한 번에 안착 (메로나 전용) =====
+   - 공통 heroLineUp의 마지막 2px 계단 착지(2→1→0px)가 '한 번 더 움직이는' 느낌을 줌 → 이 문단만 단일 ease-out으로 교체
+   - 순차 등장 타이밍(지연 .65s / .75s, 길이 .8s)은 공통 값 그대로 유지
+   - easeOutCubic(cubic-bezier(.33,1,.68,1)): 감속만 있고 목표값을 넘지 않음(오버슈트·바운스 없음)
+   - 종료 후에도 같은 합성 레이어를 유지(will-change + 최종 translate3d(0,0,0) 고정)
+     → 애니메이션이 끝나는 순간 레이어 해제·재래스터로 글자가 서브픽셀만큼 튀는 현상 방지 */
+@media (prefers-reduced-motion: no-preference) {
+  .bh__desc .line > span { will-change: transform; }
+  .bh.is-loaded .bh__desc .line > span { animation-name: mHeroDescIn; }
+  @keyframes mHeroDescIn {
+    from { transform: translate3d(0, 105%, 0); animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+    to   { transform: translate3d(0, 0, 0); }
+  }
+}
+
+/* =========================================================
+   Line up 개편 (2026-12-04 · Figma PC 2238:2 / Mobile 2431:573)
+   국내 바 3종만 큰 카드로 노출 · 그룹 라벨/총 개수 숨김 · 수출 3그룹은 hidden(영양정보 탭 데이터로만 사용)
+   ========================================================= */
+.mgroups__row[hidden] { display: none; }
+.mgroup--dom { width: 100%; }
+.mgroup--dom .mgroup__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 36px; max-width: none; }
+.mgroup--dom .mcard { width: auto; }
+.mgroup--dom .mcard .lcard__link { gap: 24px; }
+.mgroup--dom .mcard .lcard__img { height: 300px; border-radius: 28px; background: #f4f9ec; }
+.mgroup--dom .mcard .lcard__img > img:first-of-type { width: min(var(--iw), calc(var(--is) * 100%)); height: auto; aspect-ratio: 1; }
+.mgroup--dom .mcard .lcard__info { gap: 4px; padding: 0 6px; }
+.mgroup--dom .mcard .lcard__name { font-size: 24px; letter-spacing: -0.24px; }
+.mgroup--dom .mcard .lcard__spec { font-size: 15px; letter-spacing: -0.15px; }
+.mgroup--dom .mcard .lcard__more { bottom: 32px; }
+@media (min-width: 1024px) {
+  .mgroup--dom .mcard .lcard__badge { border-radius: 28px 0 24px 0; }
+}
+@media (max-width: 1023px) {
+  .mlineup .bhead { margin-bottom: 24px; } /* Figma 2431:579 gap 24 */
+  .mgroup--dom .mgroup__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  .mgroup--dom .mcard .lcard__link { gap: 12px; }
+  .mgroup--dom .mcard .lcard__img { height: auto; aspect-ratio: 1; border-radius: 20px; background: var(--m-story); }
+  .mgroup--dom .mcard .lcard__img > img:first-of-type { width: calc(var(--is) * 100%); }
+  .mgroup--dom .mcard .lcard__info { gap: 2px; padding: 0 2px; }
+  .mgroup--dom .mcard .lcard__name { font-size: 15px; line-height: 23px; letter-spacing: -0.15px; }
+  .mgroup--dom .mcard .lcard__spec { font-size: 12px; line-height: 19px; letter-spacing: -0.12px; }
+}

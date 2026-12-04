@@ -1,0 +1,4 @@
+<svg width="5526.8" height="1191.6" viewBox="0 0 5526.8 1191.6" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+<!-- Figma 'Vector 6' (M0 0 V441 L657.5 276.5 L1982.5 80.5 L2028.5 0 Z) 사선을 같은 기울기로 좌우 3000px 연장 — 넓은 화면에서도 흰/미색 경계가 끊기지 않음 -->
+<path d="M0 0V1191.6L3657.5 276.5L5526.8 0H0Z" fill="white"/>
+</svg>

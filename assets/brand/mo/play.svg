@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="47" height="47" viewBox="0 0 47 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/play">
+<foreignObject x="-13.5833" y="-13.5833" width="75.1667" height="75.1667"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.29px);clip-path:url(#bgblur_0_0_21_clip_path);height:100%;width:100%"></div></foreignObject><path id="play &#194;&#183; glass" data-figma-bg-blur-radius="14.5833" d="M24 47C36.7025 47 47 36.7025 47 24C47 11.2975 36.7025 1 24 1C11.2975 1 1 11.2975 1 24C1 36.7025 11.2975 47 24 47Z" fill="white" fill-opacity="0.6"/>
+<path id="Vector" d="M19 15L33 23.5L19 32V15Z" fill="#E51F19"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_21_clip_path" transform="translate(13.5833 13.5833)"><path d="M24 47C36.7025 47 47 36.7025 47 24C47 11.2975 36.7025 1 24 1C11.2975 1 1 11.2975 1 24C1 36.7025 11.2975 47 24 47Z"/>
+</clipPath></defs>
+</svg>

@@ -1,0 +1,249 @@
+/* =========================================================
+   Mobile Preview (PT 시연 전용) — mobile-preview.html 에서만 사용
+   - 기존 페이지 CSS와 무관. 클래스는 모두 mp- 접두사.
+   - 디바이스 실제 크기: 상태바 54 + 웹 화면 390×844 + 베젤 12px = 414×922
+     (실제 iOS 처럼 웹 콘텐츠는 상태바 아래에서 시작 → Dynamic Island 가 GNB·메뉴를 가리지 않음)
+   - 크기 조절은 JS가 --mp-scale 을 계산해 transform: scale 로만 처리
+     (iframe 레이아웃 크기는 항상 390×844 고정 → 브레이크포인트·줄바꿈 불변)
+   ========================================================= */
+:root {
+  --mp-bg: #eeece7;            /* 밝은 웜 뉴트럴 그레이 */
+  --mp-bg-center: #f6f5f1;
+  --mp-bezel: #121214;
+  --mp-bezel-edge: #2b2b2f;
+  --mp-btn: #1c1c1f;
+  --mp-ink: #1d1d1f;
+  --mp-ink-sub: #6e6e73;
+  --mp-ctrl-bg: rgba(255, 255, 255, 0.78);
+  --mp-ctrl-line: rgba(0, 0, 0, 0.08);
+
+  --mp-screen-w: 390px;
+  --mp-screen-h: 844px;
+  --mp-status-h: 54px;
+  --mp-bezel-w: 4px;   /* 2026-12-04: 12 → 4 얇은 테두리 */
+  --mp-screen-r: 55px;
+  --mp-scale: 1;
+
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;              /* 바깥 페이지 스크롤 없음 */
+  overscroll-behavior: none;     /* 트랙패드 바운스·뒤로가기 제스처 방지 */
+}
+
+body.mp {
+  background: radial-gradient(ellipse 60% 70% at 50% 48%, var(--mp-bg-center), var(--mp-bg) 70%);
+  background-color: var(--mp-bg);
+  color: var(--mp-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Stage: 화면 정중앙 ---------- */
+.mp-stage {
+  position: fixed;
+  inset: 0;
+}
+
+.mp-device {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--mp-screen-w) + var(--mp-bezel-w) * 2);
+  height: calc(var(--mp-status-h) + var(--mp-screen-h) + var(--mp-bezel-w) * 2);
+  padding: var(--mp-bezel-w);
+  border-radius: calc(var(--mp-screen-r) + var(--mp-bezel-w));
+  background: var(--mp-bezel);
+  /* 얇은 프레임 엣지 + 아주 옅은 바닥 그림자만 */
+  box-shadow:
+    inset 0 0 0 1.5px var(--mp-bezel-edge),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 24px 48px -24px rgba(40, 36, 28, 0.28);
+  transform: translate(-50%, -50%) scale(var(--mp-scale));
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.mp.is-ready .mp-device { opacity: 1; }
+
+/* 측면 버튼 (액션·볼륨 / 전원) */
+.mp-device__btn {
+  position: absolute;
+  width: 3px;
+  background: var(--mp-btn);
+  pointer-events: none;
+}
+.mp-device__btn--action,
+.mp-device__btn--vol-up,
+.mp-device__btn--vol-down { left: -3px; border-radius: 2px 0 0 2px; }
+.mp-device__btn--action   { top: 116px; height: 30px; }
+.mp-device__btn--vol-up   { top: 176px; height: 58px; }
+.mp-device__btn--vol-down { top: 246px; height: 58px; }
+.mp-device__btn--power    { right: -3px; top: 206px; height: 90px; border-radius: 0 2px 2px 0; }
+
+/* ---------- Screen ---------- */
+.mp-device__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--mp-screen-w);
+  height: calc(var(--mp-status-h) + var(--mp-screen-h));
+  border-radius: var(--mp-screen-r);
+  overflow: hidden;
+  background: #fff;
+  isolation: isolate;
+  /* iframe 은 별도 합성 레이어라 overflow+radius 만으로는 모서리가 안 잘림 → clip-path 로 확실히 클리핑 */
+  clip-path: inset(0 round var(--mp-screen-r));
+}
+
+.mp-device__frame {
+  display: block;
+  flex: none;
+  width: var(--mp-screen-w);
+  height: var(--mp-screen-h);
+  border: 0;
+  border-radius: 0 0 var(--mp-screen-r) var(--mp-screen-r);
+  background: #fff;
+}
+
+/* 상태바 (시간 · 신호 · 배터리) */
+.mp-device__status {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--mp-status-h);
+  padding: 4px 30px 0 46px;
+  background: #fff;
+  color: #000;
+  pointer-events: none;
+  user-select: none;
+}
+.mp-device__time {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.mp-device__icons { display: flex; align-items: center; gap: 6px; }
+
+/* Dynamic Island — 콘텐츠 위에 오버레이, 클릭 통과 */
+.mp-device__island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 124px;
+  height: 36px;
+  margin-left: -62px;
+  border-radius: 20px;
+  background: #000;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 홈 인디케이터 — 배경 밝기에 따라 자동 반전 */
+.mp-device__home {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 3px;
+  background: #fff;
+  mix-blend-mode: difference;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Controls (시연 모드에서 숨김) ---------- */
+.mp-ctrl {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--mp-ctrl-bg);
+  box-shadow: 0 0 0 1px var(--mp-ctrl-line), 0 4px 16px -8px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 13px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.mp.is-pt .mp-ctrl {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+
+.mp-ctrl__select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mp-ctrl__select select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 32px;
+  padding: 0 30px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mp-ink);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.mp-ctrl__select svg {
+  position: absolute;
+  right: 12px;
+  color: var(--mp-ink-sub);
+  pointer-events: none;
+}
+
+.mp-ctrl__btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mp-ink-sub);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.mp-ctrl__select select:hover,
+.mp-ctrl__btn:hover { background: rgba(0, 0, 0, 0.06); color: var(--mp-ink); }
+.mp-ctrl__btn:active { background: rgba(0, 0, 0, 0.1); }
+.mp-ctrl__btn:disabled { opacity: 0.35; cursor: default; background: transparent; }
+.mp-ctrl__select select:focus-visible,
+.mp-ctrl__btn:focus-visible { outline: 2px solid var(--mp-ink); outline-offset: 1px; }
+
+.mp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-device, .mp-ctrl { transition: none; }
+}

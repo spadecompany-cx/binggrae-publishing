@@ -1,0 +1,71 @@
+/* =========================================================
+   Design tokens — Binggrae 2027 제품소개
+   값은 Figma 원본(desktop_01_제품소개 / mobile_01_제품소개) 기준
+   ========================================================= */
+@font-face {
+  font-family: 'Binggrae2';
+  src: url('../assets/fonts/Binggrae2-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Color ---- */
+  --c-red: #e61f19;            /* 브랜드 레드 (라벨·수치·탭) */
+  --c-red-cta: #e51f19;        /* CTA 버튼 */
+  --c-red-cta-hover: #a8110c;  /* CTA Hover / 터치 (진한 레드) */
+  --c-red-gnb: #e0462e;        /* 기존 사이트 GNB 포인트 */
+  --c-ink: #1a1a1a;
+  --c-ink-2: #1f1f1f;
+  --c-body: #4a4440;
+  --c-gray-444: #444444;
+  --c-gray-808: #808080;
+  --c-gray-666: #666666;
+  --c-placeholder: #9a928c;
+  --c-brown: #865537;
+  --c-cream: #fff6e8;
+  --c-white: #ffffff;
+  --c-chip: #f5f5f5;
+  --c-count-bg: #fff0ee;
+  --c-count-line: rgba(230, 31, 25, 0.12);
+  --c-footer: #1b1b1b;
+  --c-gnb-dark: #1c1c1c;
+
+  /* ---- Font family ---- */
+  --ff-kr: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ff-brand: 'Binggrae2', 'Pretendard', sans-serif;
+  --ff-en: 'Poppins', 'Pretendard', sans-serif;
+  --ff-gothic: 'Gothic A1', 'Pretendard', sans-serif;
+  --ff-noto: 'Noto Sans KR', 'Pretendard', sans-serif;
+
+  /* ---- Layout ---- */
+  --container: 1200px;
+  --gutter: 20px;              /* Mobile 좌우 여백 */
+  --header-h: 101px;           /* PC GNB (메인 100 + 라인 1) — 상단 유틸 바(30) 제거 */
+
+  /* ---- Radius ---- */
+  --r-pill: 999px;
+  --r-card: 28px;
+  --r-stat: 20px;
+
+  /* ---- Shadow ---- */
+  --sh-stat: 0 12px 48px rgba(227, 179, 133, 0.4);
+  --sh-tab: 0 8px 8px rgba(162, 5, 0, 0.16);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* 빠르게 시작 → 천천히 멈춤 */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);   /* 스티커 부착(살짝 튀어오름) */
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-in: 0.8s;              /* 등장 */
+  --dur-hover: 0.3s;           /* Hover */
+  --reveal-y: 28px;            /* 등장 이동 거리 (PC) */
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --header-h: 72px;
+    --dur-in: 0.7s;
+    --reveal-y: 14px;          /* 모바일은 PC의 절반 */
+  }
+}

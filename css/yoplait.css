@@ -1,0 +1,88 @@
+/* =========================================================
+   일반 브랜드 · 요플레 그릭 — desktop_03_제품상세 · 요플레 그릭(1920, Figma 1933:382) / mobile(390, Figma 2115:382)
+   구조·모션은 css/cledor.css(일반 브랜드 템플릿) 그대로 사용, 요플레 그릭 차이점만 정의 (cledor.css 다음에 로드)
+   ========================================================= */
+.ypage {
+  --c-brown: #23502c;          /* 요플레 그릭 딥그린 (Hover CTA · 밴드 타이포) */
+  --c-cta: #117060;            /* 히어로 CTA */
+  --b-cream-2: #f0faf2;        /* 스토리 배경 */
+}
+
+/* ---------- 01. Hero (Figma 1933:394 · 560px) ---------- */
+.bh--yoplait { background: #fef6de; }
+/* 스티커: Figma 1972:15 (147.6 · 회전 -8° → CSS 8deg) · 내보낸 PNG 155×154 (그림자 여백 포함) */
+.bh--yoplait .bh__sticker { left: 383px; top: 136px; width: 155px; height: 154px; rotate: 8deg; }
+.bh--yoplait .bh__update { background: rgba(23,90,73,.12); }
+
+/* ---------- 03. Line up — 2그룹 · 282 카드 (Figma 1933:483) ---------- */
+.ypage .cgroups { flex-direction: column; flex-wrap: nowrap; gap: 64px; }
+.ypage .cgroup { gap: 20px; }
+.ypage .cgroup__label { letter-spacing: -0.28px; }
+.ypage .cgroup__cards { gap: 24px; }
+.ypage .ccard { width: 282px; gap: 24px; }
+.ypage .ccard .lcard__img { width: 282px; height: 282px; border-radius: 20px; background: #f4f8ee; }
+.ypage .ccard .lcard__img > img { object-fit: cover; } /* Figma 이미지 채우기(FILL) */
+.ypage .ccard .lcard__info { gap: 4px; padding: 0 2px; }
+.ypage .ccard .lcard__name { font-size: 24px; line-height: 1.35; letter-spacing: -0.24px; }
+.ypage .ccard .lcard__spec { font-size: 15px; line-height: 1.6; letter-spacing: -0.15px; }
+@media (hover: hover) { .ypage .ccard:hover .lcard__img { background: #e8f1e3; } }
+/* Figma 1933 Hover CTA: 그린 #397653 90% · 하단 20px */
+.ypage .ccard .lcard__more { bottom: 20px; background: rgba(57,118,83,.9); }
+@media (hover: hover) { .ypage .ccard .lcard__more:hover { background: #397653; } }
+.ypage .ccard .lcard__link:active .lcard__more { background: #2a5a3e; }
+.ypage .nutri__tables.is-flash .ntable, .ypage .nutri__tables.is-flash .mtable { animation-name: nutriFlashGreen; }
+@keyframes nutriFlashGreen { 0% { box-shadow: 0 0 0 0 rgba(35,80,44,0); } 30% { box-shadow: 0 0 0 4px rgba(35,80,44,.18); } 100% { box-shadow: 0 0 0 0 rgba(35,80,44,0); } }
+
+/* ---------- 04. Brand story ---------- */
+.ypage .cstory .band__bg { background: linear-gradient(105.87deg, #cde8d9 1.65%, #e8f6ec 93.55%); }
+.ypage .cstory .band__ko { color: #23502c; }
+.ypage .cstory .band__en { color: #5e9461; }
+.ypage .cstory .band__copy { color: #47654a; }
+/* PC 타이포 밴드 문구 (Figma 1933:779): WELLNESS Poppins Bold 93px · 행간 104% (끌레도르 공통 78px 대체) — 모바일은 기존 값 유지 */
+@media (min-width: 1024px) { .ypage .cstory .band__en { font-size: 93px; } }
+/* 제품컷 (Figma 1933:786 · 505.3×536.3, 21.79° · 그림자 84 113 96 rgba(51,116,54,.22)) — Frame 38 위치는 끌레도르와 동일 */
+.ypage .band__pack img { --bs: 84px 113px; --bsb: 48px; left: 57.9px; top: 41px; width: 505.3px; height: 536.3px; object-fit: cover; filter: drop-shadow(var(--bs) var(--bsb) rgba(51,116,54,.22)); }
+.ypage .band__pack.is-floating img { animation: packFloatGreen 4.6s ease-in-out infinite, bottleSway 4.6s ease-in-out -1.15s infinite; }
+@keyframes packFloatGreen {
+  0%, 100% { translate: 0 0; filter: drop-shadow(var(--bs) var(--bsb) rgba(51,116,54,.22)); }
+  50% { translate: 0 -16px; filter: drop-shadow(var(--bs) calc(var(--bsb) * 1.25) rgba(51,116,54,.11)); }
+}
+
+/* ---------- 05. Features (Figma 1933:820 · 아이콘 프레임 180) ---------- */
+.ypage .feat__icon img { width: 180px; height: 180px; }
+
+/* =========================================================
+   Mobile (≤1023) — 390 기준 (Figma 2115:382)
+   ========================================================= */
+@media (max-width: 1023px) {
+  .bh--yoplait { background: #f0faf2; }
+  /* 연출컷: Figma 2115 히어로 이미지 1131×332 · 좌측 -552px (390 기준) */
+  .bh--yoplait .bh__bg { height: 332px; }
+  .bh--yoplait .bh__bg img { height: 332px; left: calc(50% - 178px); } /* translateX(-50%) 적용 후 좌측 -552px (이미지 폭 1138) */
+  .bh--yoplait .bh__bg::after { left: calc(50% - 747px); width: 1131px; }
+  .bh--yoplait .bh__inner { padding-bottom: calc(14px + 332px); }
+
+  /* Line up: 2열 (Figma 2115 · 카드 169 · 이미지 = PC × 0.6) */
+  .ypage .cgroups { gap: 40px; }
+  .ypage .cgroup { gap: 14px; }
+  .ypage .cgroup__cards { gap: 28px 12px; }
+  .ypage .ccard { width: auto; gap: 12px; }
+  .ypage .ccard .lcard__img { width: 100%; height: auto; aspect-ratio: 1; }
+  .ypage .ccard .lcard__img > img { width: calc(var(--s) * 0.6); height: calc(var(--s) * 0.6); }
+  .ypage .ccard .lcard__name { font-size: 15px; line-height: 23px; letter-spacing: -0.15px; white-space: normal; }
+  .ypage .ccard .lcard__spec { font-size: 12px; line-height: 19px; letter-spacing: -0.12px; }
+
+  /* 제품컷 (Figma 2115 · 237.9×252.6, 21.79° · 밴드 기준 231.7, 26.5) */
+  .ypage .band__pack img { --bs: 27.7px 37.3px; --bsb: 15.8px; left: 231.7px; top: 26.5px; width: 237.9px; height: 252.6px; }
+
+  .ypage .feat__icon img { width: 140px; height: 140px; }
+}
+
+/* 1024~1279: 282px 카드 4장(1200px)이 좌우 여백 40px 컨테이너보다 넓어 4번째 카드가 잘리던 문제 → 4열 균등 분할, 제품 이미지 비율 축소 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ypage .cgroup__cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .ypage .ccard { width: auto; }
+  .ypage .ccard .lcard__img { width: 100%; height: auto; aspect-ratio: 1; }
+  .ypage .ccard .lcard__img > img { width: calc(var(--s) * .77); height: calc(var(--s) * .77); }
+  .ypage .ccard .lcard__name { white-space: normal; }
+}

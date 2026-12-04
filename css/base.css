@@ -1,0 +1,74 @@
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; } /* html·body 모두 clip — 화면 밖 요소로 가로 스크롤(우측 빈 여백)이 생기지 않게 (clip은 sticky를 막지 않음) */
+body {
+  font-family: var(--ff-kr);
+  color: var(--c-ink-2);
+  background: var(--c-white);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-x: clip; /* hidden은 스크롤 컨테이너가 되어 sticky(키비주얼 고정)를 막음 */
+  -webkit-font-smoothing: antialiased;
+}
+html.is-locked, html.is-locked body { overflow: hidden; height: 100%; }
+img, svg { display: block; max-width: none; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+input { font: inherit; color: inherit; border: 0; outline: 0; background: none; }
+input::placeholder { color: var(--c-placeholder); opacity: 1; }
+:focus-visible { outline: 2px solid var(--c-red); outline-offset: 3px; }
+
+.blind {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.en { font-family: var(--ff-en); font-weight: 500; }
+
+/* ---------- Container ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.pc-only { display: revert; }
+.mo-only { display: none !important; }
+@media (max-width: 1023px) {
+  .pc-only { display: none !important; }
+  .mo-only { display: revert !important; }
+}
+
+/* ---------- Reveal (scroll appear) ---------- */
+/* JS가 동작할 때만 숨김 → JS 실패 시에도 콘텐츠가 보이도록 */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y), 0);
+  transition:
+    opacity var(--dur-in) var(--ease-out) var(--d, 0s),
+    transform var(--dur-in) var(--ease-out) var(--d, 0s);
+  will-change: opacity, transform;
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal="fade"] { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+    transition-delay: 0s !important;
+  }
+  .js [data-reveal] { transform: none !important; }
+}
+
+/* 모바일 가로 스크롤 탭·칩 마우스 드래그 중 (js/drag-scroll.js) */
+.is-drag-scroll, .is-drag-scroll * { cursor: grabbing !important; -webkit-user-select: none !important; user-select: none !important; }
+
+/* 모바일 폭(≤1023): 페이지 스크롤바 숨김 (2026-12-04)
+   마우스 연결 Mac·Windows처럼 스크롤바가 항상 보이는 환경에서 화면 우측에 15px 스크롤바가 생기던 문제 → 스크롤 기능은 유지, 막대만 숨김 */
+@media (max-width: 1023px) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+}

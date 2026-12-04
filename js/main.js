@@ -182,7 +182,11 @@
     if (hero.classList.contains('is-loaded')) return;
     hero.classList.add('is-loaded');
     $$('[data-reveal]', hero).forEach((el) => el.classList.add('is-in'));
-    setTimeout(() => $$('[data-count]', hero).forEach(countUp), mqReduce.matches ? 0 : 900);
+    // 숫자 카운트도 각 박스가 올라오는 순서(--d)에 맞춰 시작
+    $$('[data-count]', hero).forEach((el) => {
+      const d = parseFloat(el.closest('[data-reveal]')?.style.getPropertyValue('--d')) || 0.9;
+      setTimeout(() => countUp(el), mqReduce.matches ? 0 : (d + 0.25) * 1000);
+    });
   }
   $$('[data-count]', hero).forEach((el) => { if (!mqReduce.matches) el.textContent = '0'; });
   const heroImg = $('.hero__bg img', hero);

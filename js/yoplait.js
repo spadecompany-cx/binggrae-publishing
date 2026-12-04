@@ -10,13 +10,7 @@
   const { $, $$, mqMobile, mqReduce, isMobile, revealObserver } = window.BG;
 
   /* 한 번만 실행되는 진입 감지 */
-  function onEnter(el, cb, margin = '0px 0px -20% 0px') {
-    if (!el) return;
-    const ob = new IntersectionObserver((ens) => {
-      ens.forEach((en) => { if (en.isIntersecting) { cb(en.target); ob.unobserve(en.target); } });
-    }, { rootMargin: margin });
-    ob.observe(el);
-  }
+  function onEnter(el, cb, margin) { window.BG.onEnter(el, cb, margin); } // 공통(layout.js): 최초 뷰포트·리사이즈 판정 포함
   const ease3 = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   /* ================= Hero: 포커스 인 → 라인 마스크 → 스티커 부착 ================= */
@@ -315,18 +309,6 @@
   const catBtns = $$('.cpill', catWrap);
   let curCat = ''; let curProd = '';
 
-  function rollNumber(el, to) {
-    if (to == null) { el.textContent = '–'; return; }
-    const from = parseInt(el.textContent, 10) || 0;
-    if (mqReduce.matches || from === to) { el.textContent = to; return; }
-    const t0 = performance.now(); const dur = 600;
-    const step = (t) => {
-      const p = Math.min((t - t0) / dur, 1);
-      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
   function moveTabInd(animate = true) {
     const on = $('.ctab.is-active', ptabs);
     if (!on) return;
@@ -372,9 +354,10 @@
       if (v == null) v = ['type', 'origin', 'allergy', 'maker', 'raw', 'date'].includes(key) ? (key === 'date' ? BASE.date : '제품 표시사항 확정 후 반영') : '–';
       if (key === 'allergy' && !d.full) v = '<b>제품 표시사항 확정 후 반영</b>';
       if (f.hasAttribute('data-n-html')) { if (f.innerHTML !== v) f.innerHTML = v; return; }
+      if (f.matches('.nrow dd')) { window.BG.rollText(f, v); return; } // 영양표 수치: 숫자 롤 (2026-12-04)
       if (f.textContent !== v) { f.classList.remove('is-swap'); void f.offsetWidth; f.classList.add('is-swap'); f.textContent = v; }
     });
-    rollNumber(kcalEl, d.kcal);
+    window.BG.rollText(kcalEl, d.kcal == null ? '–' : d.kcal);
     pending.hidden = !!d.full;
   }
   catBtns.forEach((b, i) => {
@@ -387,6 +370,9 @@
   ptabs.addEventListener('scroll', () => moveTabInd(false), { passive: true });
   window.addEventListener('resize', () => moveTabInd(false));
   setProduct('unsweet', false);
+  // 영양정보 최초 진입: 열량·표 수치 0 → 실제 값 롤 (2026-12-04)
+  window.BG.primeRoll(nutri);
+  onEnter($('.ntable', nutri) || nutri, () => window.BG.enterRoll(nutri));
   document.fonts && document.fonts.ready.then(() => moveTabInd(false));
 
   /* 라인업 카드 → 영양·원재료: 해당 제품 선택 + 섹션 이동 + 표 강조 1회 */
@@ -404,15 +390,22 @@
     //  · 등장 모션(data-reveal translate) 영향 없도록 offsetTop 누적값 사용
     const cover = isMobile() ? parseFloat(getComputedStyle(tabsNav).top) + tabsNav.offsetHeight : tabsNav.offsetHeight - 20;
     let top = 0; for (let el = target; el; el = el.offsetParent) top += el.offsetTop;
-    const y = top - cover - (isMobile() ? 16 : 24);
+    // 이동 위치 (2026-12-04)
+    //  · 모바일: 맛/제품 선택 칩이 고정 탭 영역 바로 아래 12px (사용자 지정 기준 화면에서 콘텐츠 4px 위로 · 제목은 탭 뒤로)
+    //  · PC: 섹션 제목(라벨+타이틀) 시작점이 탭 바 아래 24px
+    let y = top - cover - (isMobile() ? 12 : 24);
+    const head = target.closest('section') && target.closest('section').querySelector('.bhead');
+    if (head && !isMobile()) { let ht = 0; for (let el = head; el; el = el.offsetParent) ht += el.offsetTop; y = ht - cover - 24; }
     const byKey = e.detail === 0; // Enter 등 키보드 활성화
     window.scrollTo({ top: y, behavior: mqReduce.matches ? 'auto' : 'smooth' });
+    window.BG.holdRoll(nutri); // 이동 중 숫자 0 대기 → 도착 시 롤 (2026-12-04)
     let last = -1; let still = 0;
     const wait = () => {
       const cur = Math.round(window.scrollY);
       still = cur === last ? still + 1 : 0; last = cur;
       if (still < 4) { requestAnimationFrame(wait); return; }
       moveTabInd(false);
+      window.BG.releaseRoll(nutri); // 도착: 열량·영양 수치 0 → 값 롤
       nutriTables.classList.remove('is-flash'); void nutriTables.offsetWidth; nutriTables.classList.add('is-flash');
       const tab = $('.ctab.is-active', ptabs);
       if (tab && byKey) tab.focus({ preventScroll: true }); // 키보드 진입 시에만 포커스 (클릭·터치 시 포커스 링 미노출)

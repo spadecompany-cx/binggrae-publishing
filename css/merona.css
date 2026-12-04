@@ -281,3 +281,21 @@
   .mgroup--dom .mcard .lcard__name { font-size: 15px; line-height: 23px; letter-spacing: -0.15px; }
   .mgroup--dom .mcard .lcard__spec { font-size: 12px; line-height: 19px; letter-spacing: -0.12px; }
 }
+
+/* =========================================================
+   메로나 키비주얼 등장 보완 (2026-12-04) — 끊김 개선
+   - 기존: 축소 곡선 cubic-bezier(.33,0,.15,1)이 처음 0.2s 거의 정지 → 급가속 → 1.5s 이상 느린 꼬리,
+           블러(filter)는 0.5s 안에 먼저 사라지고 매 프레임 다시 그려짐(GPU 합성 불가) → 멈칫·끊김
+   - 변경: 축소는 시작부터 움직이며 고르게 감속하는 곡선(3.2s·1.25배 유지),
+           블러는 이미지 위 흐림 레이어(backdrop-filter)의 opacity 전환으로 처리(GPU 합성) · 축소와 같은 곡선
+           이미지 레이어 미리 생성(will-change) → 시작·종료 시 재래스터 멈칫 방지
+   ========================================================= */
+.mh .bh__bg img { filter: none; will-change: transform; transition: transform 3.2s cubic-bezier(.25,.46,.45,.94); }
+.mh .bh__bg::before {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 1; will-change: opacity;
+  transition: opacity 1.6s cubic-bezier(.25,.46,.45,.94), visibility 0s 1.6s;
+}
+.mh.is-loaded .bh__bg::before { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .mh .bh__bg::before { display: none; } }

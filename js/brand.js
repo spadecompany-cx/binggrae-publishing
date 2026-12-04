@@ -11,13 +11,7 @@
   const root = document.documentElement;
 
   /* 한 번만 실행되는 진입 감지 */
-  function onEnter(el, cb, margin = '0px 0px -20% 0px') {
-    if (!el) return;
-    const ob = new IntersectionObserver((ens) => {
-      ens.forEach((en) => { if (en.isIntersecting) { cb(en.target); ob.unobserve(en.target); } });
-    }, { rootMargin: margin });
-    ob.observe(el);
-  }
+  function onEnter(el, cb, margin) { window.BG.onEnter(el, cb, margin); } // 공통(layout.js): 최초 뷰포트·리사이즈 판정 포함
 
   /* ================= Hero: 포커스 인 → 라인 마스크 → 스티커 부착 ================= */
   const hero = $('[data-bhero]');
@@ -445,17 +439,6 @@
   const fields = $$('[data-n]', nutri);
   const pending = $('[data-n-pending]', nutri);
   const kcalEl = $('[data-n="kcal"]', nutri);
-  function rollNumber(el, to) {
-    const from = parseInt(el.textContent, 10) || 0;
-    if (mqReduce.matches || from === to) { el.textContent = to; return; }
-    const t0 = performance.now(); const dur = 600;
-    const step = (t) => {
-      const p = Math.min((t - t0) / dur, 1);
-      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
   function setFlavor(key) {
     const d = NUTRI[key];
     pills.forEach((p) => { const on = p.dataset.flavor === key; p.classList.toggle('is-active', on); p.setAttribute('aria-selected', on); p.tabIndex = on ? 0 : -1; });
@@ -464,13 +447,17 @@
       if (k === 'kcal') return;
       const v = d[k] != null ? d[k] : (N_SHARED.includes(k) ? NUTRI.banana[k] : '–');
       if (f.hasAttribute('data-n-html')) { if (f.innerHTML !== v) f.innerHTML = v; return; }
+      if (f.matches('.nrow dd')) { window.BG.rollText(f, v); return; } // 영양표 수치: 숫자 롤 (2026-12-04)
       if (f.textContent !== v) { f.classList.remove('is-swap'); void f.offsetWidth; f.classList.add('is-swap'); f.textContent = v; }
     });
-    rollNumber(kcalEl, d.kcal);
+    window.BG.rollText(kcalEl, d.kcal);
     pending.hidden = !!d.full;
     revealPill(pills.find((p) => p.dataset.flavor === key));
   }
 
+  // 영양정보 최초 진입: 열량·표 수치 0 → 실제 값 롤 (2026-12-04)
+  window.BG.primeRoll(nutri);
+  onEnter($('.ntable', nutri) || nutri, () => window.BG.enterRoll(nutri));
   /* 맛 선택 칩 — 모바일에서 콘텐츠 폭을 넘으면 가로 스크롤 (마우스 드래그는 공통 js/drag-scroll.js)
      · 선택한 칩이 일부만 보이면 화면 안으로 스크롤 */
   const pillRow = $('.pills', nutri);
@@ -507,15 +494,22 @@
     //  · 등장 모션(data-reveal translate) 영향 없도록 offsetTop 누적값 사용
     const cover = isMobile() ? parseFloat(getComputedStyle(tabsNav).top) + tabsNav.offsetHeight : tabsNav.offsetHeight - 20;
     let top = 0; for (let el = target; el; el = el.offsetParent) top += el.offsetTop;
-    const y = top - cover - (isMobile() ? 16 : 24);
+    // 이동 위치 (2026-12-04)
+    //  · 모바일: 맛/제품 선택 칩이 고정 탭 영역 바로 아래 12px (사용자 지정 기준 화면에서 콘텐츠 4px 위로 · 제목은 탭 뒤로)
+    //  · PC: 섹션 제목(라벨+타이틀) 시작점이 탭 바 아래 24px
+    let y = top - cover - (isMobile() ? 12 : 24);
+    const head = target.closest('section') && target.closest('section').querySelector('.bhead');
+    if (head && !isMobile()) { let ht = 0; for (let el = head; el; el = el.offsetParent) ht += el.offsetTop; y = ht - cover - 24; }
     const byKey = e.detail === 0; // Enter 등 키보드 활성화
     window.scrollTo({ top: y, behavior: mqReduce.matches ? 'auto' : 'smooth' });
     // 스크롤이 멈추면 표 강조 + 선택된 맛 버튼으로 포커스(키보드 사용자)
+    window.BG.holdRoll(nutri); // 이동 중 숫자 0 대기 → 도착 시 롤 (2026-12-04)
     let last = -1; let still = 0;
     const wait = () => {
       const cur = Math.round(window.scrollY);
       still = cur === last ? still + 1 : 0; last = cur;
       if (still < 4) { requestAnimationFrame(wait); return; }
+      window.BG.releaseRoll(nutri); // 도착: 열량·영양 수치 0 → 값 롤
       nutriTables.classList.remove('is-flash'); void nutriTables.offsetWidth; nutriTables.classList.add('is-flash');
       const pill = pills.find((p) => p.dataset.flavor === key);
       if (pill && byKey) pill.focus({ preventScroll: true }); // 키보드 진입 시에만 포커스 (클릭·터치 시 포커스 링 미노출)

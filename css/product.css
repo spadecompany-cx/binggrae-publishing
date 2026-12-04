@@ -39,8 +39,16 @@
 .breadcrumb__home { width: 12px; height: 12px; }
 .breadcrumb__sep { width: 4px; height: 8px; }
 .breadcrumb__cur { font-size: 14px; line-height: 1.6; letter-spacing: -0.14px; color: var(--c-ink-2); }
+/* 제품소개 타이틀: 새로고침 시 대체 폰트 → Binggrae2 교체로 글자 폭·높이가 튀던 현상 방지 (2026-12-04)
+   같은 폰트 파일(index.html에서 preload)을 font-display: block 별칭으로 등록 → 폰트 준비 전에는 그리지 않고, 준비되면 바로 Binggrae2로 표시
+   (타이틀에만 적용 · 다른 텍스트의 폰트 로딩 방식은 tokens.css 그대로) */
+@font-face {
+  font-family: 'Binggrae2 Title';
+  src: url('../assets/fonts/Binggrae2-Bold.otf') format('opentype');
+  font-weight: 700; font-style: normal; font-display: block;
+}
 .hero__title {
-  margin-top: 15px; font-family: var(--ff-brand); font-weight: 700;
+  margin-top: 15px; font-family: 'Binggrae2 Title', var(--ff-brand); font-weight: 700;
   font-size: 58px; line-height: 1.18; letter-spacing: -1.74px; color: var(--c-ink-2);
 }
 .hero__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -48,6 +56,9 @@
 .hero__update-label { display: flex; align-items: center; gap: 4px; font-weight: 500; letter-spacing: -0.14px; }
 .hero__update-label img { width: 16px; height: 16px; }
 .hero__update time { font-family: var(--ff-en); font-weight: 600; letter-spacing: 1.12px; }
+/* 하단 숫자 박스 순차 등장 — 공통 reveal(28px/0.8s)보다 이동 거리·시간을 키워 1→4번째 차례가 또렷하게 보이도록. 간격은 HTML --d(0.22s 간격) */
+.js .hero .stat[data-reveal] { --reveal-y: 64px; transition-duration: 1.1s; }
+@media (max-width: 1023px) { .js .hero .stat[data-reveal] { --reveal-y: 36px; transition-duration: 1s; } }
 
 /* Hero 진입 모션: 타이틀 → 제품 이미지(105% → 100%) → 수치 카드 */
 /* 진입: 크게 확대된 상태(125%)에서 현재 크기(100%)로 천천히 줌아웃 */

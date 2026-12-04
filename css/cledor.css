@@ -40,7 +40,7 @@
 .ccard .lcard__spec { font-size: 15px; }
 @media (hover: hover) {
   .ccard:hover .lcard__img { background: #efe4d6; }
-  .js .ccard[data-reveal].is-in:hover .lcard__img > img, .ccard:hover .lcard__img > img { transform: translate(-50%, -56%) rotate(-4deg); }
+  .js .ccard[data-reveal].is-in:hover .lcard__img > img, .ccard:hover .lcard__img > img { transform: translate(-50%, -60%) rotate(-10deg); } /* 바나나맛우유와 동일 기울기 · 상승 -56→-60% */
 }
 /* Figma 1902:1055 Hover CTA: 브라운 84% · 하단 20px (2026-12-01 Figma에서 4px 내림) */
 .ccard .lcard__more { bottom: 20px; background: rgba(90,51,23,.84); }

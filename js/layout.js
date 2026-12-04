@@ -142,14 +142,74 @@
     });
   });
 
-  /* ================= Reveal on scroll ================= */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add('is-in');
-      io.unobserve(en.target);
+  /* ================= Reveal on scroll (공통 진입 감지) =================
+     기본: rootMargin 하단 여백(-20% 등)만큼 화면 안으로 들어와야 등장 → 스크롤 시 기존 모션 그대로
+     보완(2026-12-04): 세로가 큰 화면에서 최초 진입 시 이미 화면에 보이는 콘텐츠가 하단 여백 구간에 걸려
+       스크롤 전까지 빈 영역으로 남던 문제 →
+       1) 최초 진입: 사용자가 스크롤하기 전, 요소의 첫 판정 시점에 실제 뷰포트(0 ~ innerHeight) 안이면 바로 등장
+       2) 리사이즈(창 크기·해상도 변경): 대기 중인 요소 중 실제 뷰포트 안에 있는 것을 등장
+          (모바일 주소창 높이 변화처럼 스크롤 중 발생하는 높이 변화는 제외 → 모바일 스크롤 등장은 기존과 동일)
+       3) 최초 단계 재판정: 아래 sweepInitial 참고
+     · 해상도 하드코딩 없이 getBoundingClientRect 기준 · 등장 모션/지연(--d)/순차는 각 요소 CSS 그대로 */
+  const pending = new Map(); // el → fire()
+  const REVEAL_GROUP = '[data-reveal-group], .blineup'; // 함께 등장하는 영역 (브랜드 상세 제품 라인업 공통)
+  let initialPhase = true;   // 첫 사용자 입력(스크롤·터치·키·클릭) 전까지
+  let layoutRO = null;
+  const endInitial = () => { initialPhase = false; if (layoutRO) { layoutRO.disconnect(); layoutRO = null; } };
+  ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach((t) => window.addEventListener(t, endInitial, { once: true, passive: true }));
+  const inViewport = (r) => r.width > 0 && r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+  /* 3) 최초 단계 재판정 (2026-12-04 · 전 브랜드 상세 공통)
+        사용자 입력 전, 웹폰트·이미지 로드나 스크롤 복원(새로고침)·#해시 이동처럼 레이아웃·위치가 바뀌어
+        화면 안에 들어온 대기 요소가 빈 채로 남지 않도록 실제 위치 기준으로 다시 판정 (고정 딜레이 없음)
+        · 키비주얼(히어로)과 무관하게 독립 실행 · 등장 콜백은 요소당 1회(fire 내부 done 가드) */
+  let sweepRaf = 0;
+  const sweepInitial = () => {
+    if (!initialPhase || sweepRaf) return;
+    sweepRaf = requestAnimationFrame(() => {
+      sweepRaf = 0;
+      if (!initialPhase) return;
+      pending.forEach((fire, el) => { if (inViewport(el.getBoundingClientRect())) fire(); });
     });
-  }, { rootMargin: '0px 0px -20% 0px', threshold: 0 });
+  };
+  window.addEventListener('load', sweepInitial);
+  window.addEventListener('pageshow', sweepInitial);           // 뒤로가기(bfcache) 복원 포함
+  window.addEventListener('scroll', sweepInitial, { passive: true }); // 입력 없는 스크롤 = 스크롤 복원·해시 이동
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sweepInitial);
+  if ('ResizeObserver' in window) { layoutRO = new ResizeObserver(sweepInitial); layoutRO.observe(document.body); } // 문서 높이 변화(이미지·폰트 로드 등)
+  function onEnter(el, cb, margin = '0px 0px -20% 0px') {
+    if (!el) return;
+    let first = true; let done = false;
+    const fire = (fromGroup) => {
+      if (done) return; done = true; ob.disconnect(); pending.delete(el); cb(el);
+      // 묶음 등장 (2026-12-04): 제품 라인업(.blineup) 등 묶음 영역은 첫 요소(제목)가 등장하면
+      // 아직 화면 아래에 있는 썸네일 카드도 스크롤을 기다리지 않고 함께 등장 (모션·순차 지연은 각 요소 CSS 그대로)
+      if (fromGroup) return;
+      const grp = el.closest(REVEAL_GROUP);
+      if (grp) pending.forEach((f, other) => { if (grp.contains(other)) f(true); });
+    };
+    const ob = new IntersectionObserver((ens) => {
+      ens.forEach((en) => {
+        const atStart = first && initialPhase && inViewport(en.boundingClientRect);
+        first = false;
+        if (en.isIntersecting || atStart) fire();
+      });
+    }, { rootMargin: margin });
+    pending.set(el, fire);
+    ob.observe(el);
+  }
+  // 리사이즈 재판정 (가로 변경 또는 스크롤과 무관한 세로 변경)
+  let lastW = window.innerWidth; let lastScrollT = 0; let rzT;
+  window.addEventListener('scroll', () => { lastScrollT = performance.now(); }, { passive: true });
+  window.addEventListener('resize', () => {
+    clearTimeout(rzT);
+    rzT = setTimeout(() => {
+      const wChanged = window.innerWidth !== lastW; lastW = window.innerWidth;
+      if (!wChanged && performance.now() - lastScrollT < 400) return; // 모바일 주소창 등 스크롤 중 높이 변화
+      pending.forEach((fire, el) => { if (inViewport(el.getBoundingClientRect())) fire(); });
+    }, 150);
+  });
+  const addIn = (el) => el.classList.add('is-in');
+  const io = { observe: (el) => onEnter(el, addIn) }; // 기존 revealObserver.observe(el) 호환
   $$('[data-reveal], [data-visual]').forEach((el) => {
     if (el.closest('[data-hero]')) return; // 히어로는 로드 시퀀스로 처리
     io.observe(el);
@@ -198,5 +258,79 @@
     if (w) { e.preventDefault(); try { w.opener = null; } catch (err) { /* noop */ } }
   }));
 
-  window.BG = { $, $$, mqMobile, mqReduce, isMobile, lock, revealObserver: io };
+  /* ================= 영양정보 숫자 롤 (공통 · 2026-12-04) =================
+     - 열량(kcal)과 영양표 수치(110mg · 6% · 3.6g · '0.5g 미만' 등)의 숫자만 굴리고 단위·문구는 목표값 그대로 유지
+     - 소수점 자릿수는 목표값 기준 · 진입·맛/제품 전환 모두 항상 0에서 시작 (값이 같아도 롤)
+     - 섹션 최초 진입: primeRoll로 0 상태를 만든 뒤 enterRoll로 0 → 실제 값 (행 간 0.03s 순차, 인터랙션 정의서 N-02)
+     - prefers-reduced-motion: 롤 없이 값만 표시 */
+  const ROLL_SEL = '[data-n="kcal"], .nrow dd[data-n]';
+  const NUM_RE = /\d+(?:\.\d+)?/g;
+  const rollState = new WeakMap(); // el → { raf, timer }
+  const decOf = (n) => (n.split('.')[1] || '').length;
+  function rollText(el, to, { delay = 0, dur = 600 } = {}) {
+    if (!el) return;
+    to = String(to);
+    el.dataset.rollTo = to; // 최종 목표값 (진행 중 프레임이 아닌 값을 기준으로 삼기 위함)
+    delete el.dataset.rollPrimed;
+    const st = rollState.get(el); if (st) { cancelAnimationFrame(st.raf); clearTimeout(st.timer); }
+    const toNums = to.match(NUM_RE);
+    if (!toNums || mqReduce.matches) { el.textContent = to; return; }
+    // 숫자는 항상 0에서 올라감 (2026-12-04 · 이전 맛/제품과 값이 같아도 매번 롤)
+    const fromNums = toNums.map(() => 0);
+    const parts = to.split(NUM_RE);
+    const targets = toNums.map(Number); const decs = toNums.map(decOf);
+    const frame = (k) => parts[0] + targets.map((t, i) => (fromNums[i] + (t - fromNums[i]) * k).toFixed(decs[i]) + parts[i + 1]).join('');
+    el.textContent = frame(0);
+    const state = { raf: 0, timer: 0 }; rollState.set(el, state);
+    const start = () => {
+      const t0 = performance.now();
+      const step = (t) => {
+        const p = Math.min((t - t0) / dur, 1);
+        el.textContent = p < 1 ? frame(1 - Math.pow(1 - p, 3)) : to; // ease-out cubic, 끝은 원문 그대로
+        if (p < 1) state.raf = requestAnimationFrame(step);
+      };
+      state.raf = requestAnimationFrame(step);
+    };
+    if (delay > 0) state.timer = setTimeout(start, delay); else start();
+  }
+  // 진입 전: 숫자를 0으로 (값은 data-roll-to에 보관) · 진입 시 enterRoll
+  function primeRoll(root) {
+    if (!root || mqReduce.matches) return;
+    root.querySelectorAll(ROLL_SEL).forEach((el) => {
+      const st = rollState.get(el); if (st) { cancelAnimationFrame(st.raf); clearTimeout(st.timer); } // 초기 제품 설정 롤 중이면 중단
+      const v = el.dataset.rollTo || el.textContent;
+      if (!NUM_RE.test(v)) { NUM_RE.lastIndex = 0; return; }
+      NUM_RE.lastIndex = 0;
+      el.dataset.rollTo = v; el.dataset.rollPrimed = '1';
+      el.textContent = v.replace(NUM_RE, (m) => (0).toFixed(decOf(m)));
+    });
+  }
+  function enterRoll(root, force) {
+    if (!root) return;
+    if (root.dataset.rollHold && !force) return; // 라인업 → 영양정보 이동 중: 도착 후 releaseRoll에서 실행
+    const rows = [];
+    root.querySelectorAll(ROLL_SEL).forEach((el) => {
+      if (!el.dataset.rollPrimed) return;
+      const row = el.closest('.nrow');
+      const idx = row ? Array.prototype.indexOf.call(row.parentElement.children, row) + 1 : 0; // 열량 0 → 표 행 순서
+      rows.push([el, idx]);
+    });
+    rows.forEach(([el, idx]) => rollText(el, el.dataset.rollTo, { delay: idx * 30, dur: 900 }));
+  }
+
+  // 라인업 카드 → 영양정보 이동 (2026-12-04): 이동하는 동안 숫자를 0으로 대기 → 스크롤이 멈춰 도착하면 0부터 롤
+  //  (클릭 즉시 롤하면 스크롤 도중 끝나 보이지 않던 문제 · 최초 진입 롤과 중복 실행되지 않도록 hold)
+  function holdRoll(root) {
+    if (!root || mqReduce.matches) return;
+    root.dataset.rollHold = '1';
+    primeRoll(root);
+  }
+  function releaseRoll(root) {
+    if (!root || !root.dataset.rollHold) return;
+    delete root.dataset.rollHold;
+    primeRoll(root);
+    enterRoll(root, true);
+  }
+
+  window.BG = { $, $$, mqMobile, mqReduce, isMobile, lock, revealObserver: io, onEnter, rollText, primeRoll, enterRoll, holdRoll, releaseRoll };
 })();

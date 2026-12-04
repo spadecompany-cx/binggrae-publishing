@@ -63,8 +63,8 @@
 .bh__bg { position: absolute; inset: 0; overflow: hidden; }
 .bh__bg img {
   position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none;
-  transform: translateX(-50%) scale(1.08); filter: blur(8px);
-  transition: transform 1.8s cubic-bezier(.33,0,.15,1), filter 1.2s var(--ease-out);
+  transform: translateX(-50%) scale(1.25); filter: blur(8px); /* 키비주얼: 크게 확대된 상태(1.25)에서 천천히 줄어듦 */
+  transition: transform 3.2s cubic-bezier(.33,0,.15,1), filter 1.6s var(--ease-out);
 }
 .bh__bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(99.44deg, rgba(255,255,255,.77) 39%, rgba(255,255,255,0) 65.5%); }
 .bh.is-loaded .bh__bg img { transform: translateX(-50%) scale(1); filter: none; }
@@ -158,19 +158,12 @@ html:has(.header.is-hidden) .btabs { top: -20px; }
 .btabs__scroll { display: flex; justify-content: center; pointer-events: none; }
 .btabs__bar {
   position: relative; display: flex; align-items: center; padding: 6px; list-style: none;
-  border: 1px solid rgba(255,255,255,.28); border-radius: var(--r-pill);
-  background: rgba(248,232,232,.6); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(212,212,212,.36); border-radius: var(--r-pill); /* Figma 2679:6360 Stroke #D4D4D4 36% · 1px Inside (2026-12-04 변경) */
+  background: rgba(245,245,245,.84); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px); /* Figma 2679:6360 (2026-12-04) */
   pointer-events: auto;
-  transition: box-shadow .3s;
 }
-.btabs.is-stuck .btabs__bar { box-shadow: 0 8px 24px rgba(74,68,64,.08); }
-/* 고정 시 탭 영역 배경 (2026-12-04): 투명 여백으로 뒤 섹션 제목이 잘려 비치던 문제 → 바로 아래 섹션 배경색(--tabs-bg, js/tabs-backdrop.js)으로 가림 · 아래 끝 10px은 부드럽게 사라짐 */
-.btabs::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--tabs-bg, #fff); opacity: 0; transition: opacity .25s, background-color .3s;
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);
-}
-.btabs.is-stuck::before { opacity: .94; } /* 섹션 배경색 94% (2026-12-04) */
+/* 고정 시 그림자 제거 (2026-12-04) */
+/* 고정 탭 뒤 배경 판(.btabs::before · js/tabs-backdrop.js) 제거 (2026-12-04 사용자 요청) */
 .btabs__bar li:not(.btabs__ind) { position: relative; z-index: 1; }
 .btab {
   display: flex; align-items: center; justify-content: center; width: 148px; height: 52px; border-radius: var(--r-pill);
@@ -181,7 +174,7 @@ html:has(.header.is-hidden) .btabs { top: -20px; }
 @media (hover: hover) { .btab:not(.is-active):hover { color: var(--c-ink); } }
 .btabs__ind {
   position: absolute; left: 0; top: 6px; height: 52px; border-radius: var(--r-pill);
-  background: #fff; box-shadow: 0 4px 12px rgba(255,0,0,.12);
+  background: #fff; box-shadow: 0 4px 12px rgba(66,66,66,.12); /* Figma 2679:6361 선택 탭 */
   transition: transform .45s var(--ease-out), width .45s var(--ease-out);
 }
 
@@ -202,7 +195,9 @@ html:has(.header.is-hidden) .btabs { top: -20px; }
 .lcard__spec { font-size: 15px; line-height: 1.6; letter-spacing: -0.15px; color: var(--b-sub); }
 @media (hover: hover) {
   .lcard:hover .lcard__img { background: #fbefc4; }
-  .js .lcard[data-reveal].is-in:hover .lcard__img img, .lcard:hover .lcard__img img { transform: translate(-50%, -54%) rotate(-4deg); transition-delay: 0s; }
+  .js .lcard[data-reveal].is-in:hover .lcard__img img, .lcard:hover .lcard__img img { transform: translate(-50%, -58%) rotate(-10deg); transition-delay: 0s; } /* 라인업 Hover: 기울기 -10deg · 상승 -54→-58% (전 브랜드 공통, 2026-12-04) */
+  /* 바나나맛우유(우유 병)만 조금 더 상승 -58→-62% · 메로나(.mpage)는 -58% 유지 */
+  .js .bpage:not(.mpage):not(.cpage) .lcard[data-reveal].is-in:hover .lcard__img img, .bpage:not(.mpage):not(.cpage) .lcard:hover .lcard__img img { transform: translate(-50%, -62%) rotate(-10deg); }
 }
 /* 라인업 카드 → 영양·원재료 정보 바로가기 (해당 맛 자동 선택) */
 .lcard__link { display: flex; flex-direction: column; gap: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
@@ -834,7 +829,7 @@ html:has(.header.is-hidden) .btabs { top: -20px; }
   .btabs + .blineup { padding-top: calc(56px + 82px); }
   .btabs__scroll { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 16px 20px 32px; margin: -16px 0 -32px; } /* 고정 시 그림자(0 8px 24px)가 스크롤 영역에 잘리지 않도록 상하 여백 확보 · 여백 영역은 터치 통과(바만 반응) */
   .btabs__scroll::-webkit-scrollbar { display: none; }
-  .btabs__bar { padding: 4px; flex: none; }
+  .btabs__bar { padding: 4px; flex: none; } /* 배경·테두리·Background Blur는 PC와 동일(Figma 2679:6360) — 2026-12-04 모바일 블러 재적용 */
   .btab { width: auto; height: 40px; padding: 0 16px; font-size: 14px; letter-spacing: -0.14px; }
   .btabs__ind { top: 4px; height: 40px; }
 

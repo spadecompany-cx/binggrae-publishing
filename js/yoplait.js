@@ -532,19 +532,33 @@
     }, { passive: true });
     // PC 드래그 (마우스)
     let down = false; let sx = 0; let sl = 0; let moved = false;
+    // 자동 흐름 캐러셀 드래그 (2026-12-04): 누르는 즉시 흐름 정지 → 포인터를 그대로 따라 이동(루프 경계에서도 같은 내용 위치로 순환)
+    //  → 놓으면 스냅/페이지 복귀 없이 '놓은 위치'를 흐름의 새 시작점으로 동기화해 그 자리에서 이어서 흐름 (flow:release)
+    const isFlow = wrap.hasAttribute('data-autoflow'); // 이 페이지 캐러셀은 항상 무한 루프(복제 3세트)
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse') return;
-      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add('is-drag');
+      down = true; moved = false; sx = e.clientX;
+      if (isFlow) { track.style.scrollSnapType = 'none'; track.scrollLeft = track.scrollLeft; } // 진행 중인 부드러운 스크롤 중단
+      sl = track.scrollLeft; track.classList.add('is-drag');
     });
     window.addEventListener('pointermove', (e) => {
       if (!down) return;
       const dx = e.clientX - sx;
       if (Math.abs(dx) > 4) moved = true;
-      track.scrollLeft = sl - dx;
+      let x = sl - dx;
+      if (isFlow && setW) { // 무한 루프: 원본 세트 범위를 벗어나면 한 세트만큼 되돌려 끝없이 이어짐 (화면은 동일)
+        if (x < loopStart - setW / 2) { sl += setW; x += setW; } else if (x > loopStart + setW / 2) { sl -= setW; x -= setW; }
+      }
+      track.scrollLeft = x;
     });
     window.addEventListener('pointerup', () => {
       if (!down) return;
       down = false; track.classList.remove('is-drag');
+      if (isFlow && !mqReduce.matches) {
+        flowDots(track.scrollLeft);
+        if (moved) wrap.dispatchEvent(new CustomEvent('flow:release')); // 놓은 위치에서 바로 이어서 흐름
+        return;
+      }
       flowDots(track.scrollLeft); go(page);
     });
     track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
@@ -563,13 +577,24 @@
       if (!lastT || Math.abs(track.scrollLeft - fx) > 2) fx = track.scrollLeft;
       const dt = lastT ? Math.min(64, t - lastT) : 0; lastT = t;
       track.style.scrollSnapType = 'none';
-      fx += ((isMobile() ? 32 : 48) * dt) / 1000;
+      if (dt === 0) rampT0 = t; // 정지 → 재개(첫 프레임): 속도 램프 시작
+      const rp = rampT0 ? Math.min(1, (t - rampT0) / RAMP) : 1; if (rp >= 1) rampT0 = 0;
+      fx += ((isMobile() ? 32 : 48) * (1 - Math.pow(1 - rp, 3)) * dt) / 1000; // 드래그 후 재개 시 속도 램프(ease-out)
       if (fx > loopStart + setW) fx -= setW;
       track.scrollLeft = fx;
       flowDots(fx);
       fRaf = requestAnimationFrame(flowTick);
     }
     const kick = () => { if (!fRaf && canFlow()) fRaf = requestAnimationFrame(flowTick); };
+    // 드래그를 놓은 직후: 놓은 위치를 흐름 위치(fx)로 동기화 (페이지 복귀·역행 없음)
+    //  · 커서가 캐러셀 위에 있으면 Hover 정지 유지 → 벗어나면 그 위치에서 재개 / 밖에서 놓으면 바로 재개
+    //  · 재개할 때마다 속도를 0 → 기존 속도로 0.5s 동안 부드럽게 올림 (flowTick 시작 시 rampT0)
+    let rampT0 = 0; const RAMP = 500;
+    wrap.addEventListener('flow:release', () => {
+      hold = 0; fx = track.scrollLeft; lastT = 0;
+      if (fRaf) { cancelAnimationFrame(fRaf); fRaf = 0; }
+      kick();
+    });
     const pause = (ms) => { hold = performance.now() + ms; setTimeout(kick, ms + 50); };
     wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
     wrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; focusIn = false; kick(); } });

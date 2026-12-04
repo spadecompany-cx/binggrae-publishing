@@ -166,7 +166,7 @@ html:has(.header.is-hidden) .btabs { top: -20px; }
 /* 고정 탭 뒤 배경 판(.btabs::before · js/tabs-backdrop.js) 제거 (2026-12-04 사용자 요청) */
 .btabs__bar li:not(.btabs__ind) { position: relative; z-index: 1; }
 .btab {
-  display: flex; align-items: center; justify-content: center; width: 148px; height: 52px; border-radius: var(--r-pill);
+  display: flex; align-items: center; justify-content: center; width: auto; height: 52px; padding: 0 28px; border-radius: var(--r-pill); /* PC: 글자 폭 + 좌우 28px (Figma 2679:6360 · 2026-12-04, 이전 148px 고정) */
   font-size: 18px; line-height: 1.5; letter-spacing: -0.18px; color: var(--b-tab-off); white-space: nowrap;
   transition: color .3s;
 }
@@ -1042,9 +1042,11 @@ html:has(.header.is-hidden) .btabs { top: -20px; }
 /* =========================================================
    반응형 보완 (2026-12-01)
    ========================================================= */
+/* 탭 바(Figma 1052px)가 화면에 다 들어가지 않는 폭(1024~1131): 화면 폭에 맞춰 균등 분할 (2026-12-04 · 이전 1024~1279) */
+@media (min-width: 1024px) and (max-width: 1131px) {
+  .bpage:not(.cpage) .btab { width: calc((100vw - 92px) / 8); padding: 0; font-size: 16px; }
+}
 @media (min-width: 1024px) and (max-width: 1279px) {
-  /* 탭 8개가 화면보다 넓어 양끝이 잘리던 문제 → 화면 폭에 맞춰 균등 분할 */
-  .bpage:not(.cpage) .btab { width: calc((100vw - 92px) / 8); font-size: 16px; }
   /* 1974 폴라로이드가 사진(46vw) 밖 제목 위로 겹치던 문제 → 사진 오른쪽 위 모서리에 고정 */
   .polaroid--141 { left: calc(46vw - 95px); }
 }

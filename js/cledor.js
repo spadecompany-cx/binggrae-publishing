@@ -446,7 +446,7 @@
   const OTHER = [
     { name: '뽕따', desc: '짜 먹는 재미의 파우치 아이스', img: 'ppongtta.png', w: 266, h: 272, y: 6, bg: '#eaf7ff', sh: '3,75,117', dy: 70 },
     { name: '꽃게랑', desc: '꽃게 모양의 바삭한 스낵', img: 'kkotgerang.png', w: 155, h: 202, y: 58, bg: '#fff2ea', sh: '117,49,3', dy: 60 },
-    { name: '바나나맛우유', desc: '가공유를 대표하는 국민 음료', img: 'banana-mini.png', w: 97, h: 126, y: 32, bg: '#fffcea', sh: '117,102,3', dy: 60, href: 'brand.html' },
+    { name: '바나나맛우유', desc: '가공유를 대표하는 국민 음료', img: 'banana.png', w: 121, h: 172, y: 32, bg: '#fffcea', sh: '117,102,3', dy: 60, href: 'brand.html' }, // Figma 2679:6458 바나나맛우유 제품컷 (2026-12-04 · 이전 Mini 팩)
     { name: '옛날초코', desc: '추억의 진한 초코 우유', img: 'royal-choco.png', w: 256, h: 266, y: 68, bg: '#ffecea', sh: '117,14,3', dy: 60 },
     { name: '초코우유', desc: '설탕을 뺀 담백한 초코우유', img: 'choco-milk.png', w: 79, h: 155, y: 16, bg: '#fff2ea', sh: '93,42,16', dy: 59.5 },
     { name: '메로나', desc: '메론맛 아이스바의 대표 브랜드', img: 'melona.png', w: 276.547, h: 287.609, y: 50, bg: '#fafbeb', sh: '0,119,21', dy: 39.43, href: 'merona.html' },
@@ -454,7 +454,8 @@
     { name: '붕어싸만코', desc: '붕어 모양의 팥 아이스크림', img: 'samanco.png', w: 151, h: 95, y: 66, bg: '#ffeaec', sh: '117,3,14', dy: 49.5 },
     { name: '비비빅', desc: '통팥 아이스크림의 대표 브랜드', img: 'bbbig.png', w: 236, h: 308, y: 36, bg: '#ffefea', sh: '74,31,17', dy: 30 },
     { name: '요플레 오리지널', desc: '43년 전통의 대한민국 대표 발효유', img: 'yoplait.png', w: 120, h: 127, y: 78, bg: '#ffeaea', sh: '117,7,3', dy: 49.5 },
-    { name: '끌레도르', desc: '프리미엄 아이스크림 브랜드', img: 'cledor.png', w: 215, h: 103.2, y: 20, bg: '#eaf4ff', sh: '3,56,117', dy: 40, href: 'cledor.html' },
+    // 끌레도르 페이지에서는 자기 자신 대신 바나나맛우유 Mini 카드 (Figma 2679:6493 · 2026-12-04)
+    { name: '바나나맛우유', desc: '가공유를 대표하는 국민 음료', img: 'banana-mini.png', w: 97, h: 126, y: 20, bg: '#fffcea', sh: '117,102,3', dy: 60, href: 'brand.html' },
     { name: '부라보콘', desc: '국민 콘 아이스크림', img: 'bravo.png', w: 257, h: 334, y: 64, bg: '#eaf9ff', sh: '3,83,117', dy: 60 },
     { name: '따옴', desc: '100% 프리미엄 냉장주스', img: 'ttaom.png', w: 72, h: 196, y: 8, bg: '#fff9ea', sh: '117,83,3', dy: 60 },
     { name: '누가바', desc: '쫀득한 누가의 아이스바', img: 'nugabar.png', w: 303, h: 315, y: 48, bg: '#fff5ea', sh: '117,64,3', dy: 39.5 },
@@ -560,19 +561,33 @@
     }, { passive: true });
     // PC 드래그 (마우스)
     let down = false; let sx = 0; let sl = 0; let moved = false;
+    // 자동 흐름 캐러셀 드래그 (2026-12-04): 누르는 즉시 흐름 정지 → 포인터를 그대로 따라 이동(루프 경계에서도 같은 내용 위치로 순환)
+    //  → 놓으면 스냅/페이지 복귀 없이 '놓은 위치'를 흐름의 새 시작점으로 동기화해 그 자리에서 이어서 흐름 (flow:release)
+    const isFlow = wrap.hasAttribute('data-autoflow'); // 이 페이지 캐러셀은 항상 무한 루프(복제 3세트)
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse') return;
-      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add('is-drag');
+      down = true; moved = false; sx = e.clientX;
+      if (isFlow) { track.style.scrollSnapType = 'none'; track.scrollLeft = track.scrollLeft; } // 진행 중인 부드러운 스크롤 중단
+      sl = track.scrollLeft; track.classList.add('is-drag');
     });
     window.addEventListener('pointermove', (e) => {
       if (!down) return;
       const dx = e.clientX - sx;
       if (Math.abs(dx) > 4) moved = true;
-      track.scrollLeft = sl - dx;
+      let x = sl - dx;
+      if (isFlow && setW) { // 무한 루프: 원본 세트 범위를 벗어나면 한 세트만큼 되돌려 끝없이 이어짐 (화면은 동일)
+        if (x < loopStart - setW / 2) { sl += setW; x += setW; } else if (x > loopStart + setW / 2) { sl -= setW; x -= setW; }
+      }
+      track.scrollLeft = x;
     });
     window.addEventListener('pointerup', () => {
       if (!down) return;
       down = false; track.classList.remove('is-drag');
+      if (isFlow && !mqReduce.matches) {
+        flowDots(track.scrollLeft);
+        if (moved) wrap.dispatchEvent(new CustomEvent('flow:release')); // 놓은 위치에서 바로 이어서 흐름
+        return;
+      }
       flowDots(track.scrollLeft); go(page);
     });
     track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
@@ -591,13 +606,24 @@
       if (!lastT || Math.abs(track.scrollLeft - fx) > 2) fx = track.scrollLeft;
       const dt = lastT ? Math.min(64, t - lastT) : 0; lastT = t;
       track.style.scrollSnapType = 'none';
-      fx += ((isMobile() ? 32 : 48) * dt) / 1000;
+      if (dt === 0) rampT0 = t; // 정지 → 재개(첫 프레임): 속도 램프 시작
+      const rp = rampT0 ? Math.min(1, (t - rampT0) / RAMP) : 1; if (rp >= 1) rampT0 = 0;
+      fx += ((isMobile() ? 32 : 48) * (1 - Math.pow(1 - rp, 3)) * dt) / 1000; // 드래그 후 재개 시 속도 램프(ease-out)
       if (fx > loopStart + setW) fx -= setW;
       track.scrollLeft = fx;
       flowDots(fx);
       fRaf = requestAnimationFrame(flowTick);
     }
     const kick = () => { if (!fRaf && canFlow()) fRaf = requestAnimationFrame(flowTick); };
+    // 드래그를 놓은 직후: 놓은 위치를 흐름 위치(fx)로 동기화 (페이지 복귀·역행 없음)
+    //  · 커서가 캐러셀 위에 있으면 Hover 정지 유지 → 벗어나면 그 위치에서 재개 / 밖에서 놓으면 바로 재개
+    //  · 재개할 때마다 속도를 0 → 기존 속도로 0.5s 동안 부드럽게 올림 (flowTick 시작 시 rampT0)
+    let rampT0 = 0; const RAMP = 500;
+    wrap.addEventListener('flow:release', () => {
+      hold = 0; fx = track.scrollLeft; lastT = 0;
+      if (fRaf) { cancelAnimationFrame(fRaf); fRaf = 0; }
+      kick();
+    });
     const pause = (ms) => { hold = performance.now() + ms; setTimeout(kick, ms + 50); };
     wrap.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
     wrap.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; focusIn = false; kick(); } });

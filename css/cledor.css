@@ -21,8 +21,11 @@
 .bh--cledor .bh__sticker { left: 275.07px; top: 152.85px; width: 177px; height: 143px; }
 .bh--cledor .bh__update { top: 486px; background: rgba(90,51,23,.12); transition-delay: 1s, 1s; }
 
-/* ---------- 02. Tabs (5개 · Figma 237px) ---------- */
-.cpage .btab { width: 237px; }
+/* ---------- 02. Tabs (5개 · Figma 2679:6396/6414 · 2026-12-04) ---------- */
+/* 바 1052px 고정 · 탭 5개 균등 분할(약 208px, 좌우 28px) — 이전 탭 237px 고정 */
+.cpage .btabs__bar { width: 1052px; }
+.cpage .btabs__bar li:not(.btabs__ind) { flex: 1 1 0; min-width: 0; }
+.cpage .btab { width: 100%; }
 
 /* ---------- 03. Line up — 카테고리 그룹 (Figma 972:2) ---------- */
 .clineup .bhead { margin-bottom: 48px; }
@@ -104,9 +107,13 @@
 /* =========================================================
    1024 ~ 1279
    ========================================================= */
+/* 탭 바(1052px)가 화면에 다 들어가지 않는 폭(1024~1131): 화면 폭에 맞춰 균등 분할 (이전 1024~1279) */
+@media (min-width: 1024px) and (max-width: 1131px) {
+  .cpage .btabs__bar { width: calc(100vw - 108px); }
+  .cpage .btab { padding: 0; }
+}
 @media (min-width: 1024px) and (max-width: 1279px) {
   .bh--cledor .bh__sticker { left: 315px; }
-  .cpage .btab { width: calc((100vw - 120px) / 5); }
   .cgroups { gap: 40px 32px; }
   .ccookie { left: auto; right: 0; }
   .band__pack { left: auto; right: -40px; }
@@ -130,6 +137,8 @@
   .bh--cledor .bh__cta { border-width: 2px; padding: 13px 20px 13px 24px; font-family: var(--ff-kr); font-weight: 700; line-height: 23px; } /* Figma 1682:2 정수화: 196×53 */
   .bh--cledor .bh__update { top: auto; bottom: 24px; left: 20px; }
 
+  .cpage .btabs__bar { width: auto; }
+  .cpage .btabs__bar li:not(.btabs__ind) { flex: none; }
   .cpage .btab { width: auto; }
 
   /* Line up: 그룹 세로 적층 · 2열 (Figma 1683:9) */
